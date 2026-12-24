@@ -18,12 +18,12 @@ sources:
   - title: "Toughness of chordal graphs after edge deletions: an FPT algorithm and coNP-hardness of preservation"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/chordal-toughness-under-edge-deletions"
+    id: "https://doi.org/10.5281/zenodo.25604364"
     type: paper
-    location: "Companion page"
+    location: "https://doi.org/10.5281/zenodo.25604364"
     relationship: formalizes
     author_endorsement: participated
-    note: "The statement and written proof formalized by this package. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "The statement and written proof formalized by this package. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/chordal-toughness-under-edge-deletions."
   - title: "Strengthening some complexity results on toughness of graphs"
     authors:
       - "Gyula Y. Katona"
