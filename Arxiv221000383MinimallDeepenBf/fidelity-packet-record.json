@@ -1,0 +1,102 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "6ea62f98b937f81a960a8b04dbe3fe752f8a86e26557bf136514afd9ccacf097",
+    "lake-manifest.json": "8a331b794fed0ff4d6c20fdda665d9823750bf48dd691194a2abbf94ec4aff74",
+    "lakefile.toml": "a0971583dc3b5a906baac81ffe3a63a00fd49b9f377ddd041200c7371ebfd52a",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "88f2f940403c9ccced6cb9994ce4653e4c9e56bae0153de4e582572c94eec9a1",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "Arxiv221000383MinimallDeepenBf.KatonaVarga",
+        "details": [
+          "Set.ncard"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "Arxiv221000383MinimallDeepenBf.OptimalCut",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Rat"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "Arxiv221000383MinimallDeepenBf.RegBip",
+        "details": [
+          "Set.ncard"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "Arxiv221000383MinimallDeepenBf.comps",
+        "details": [
+          "Nat.card"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "Arxiv221000383MinimallDeepenBf.encRegBip",
+        "details": [
+          "Set.ncard"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "Arxiv221000383MinimallDeepenBf.sc",
+        "details": [
+          "Finset.sup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "Arxiv221000383MinimallDeepenBf.tau",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Rat"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "Arxiv221000383MinimallDeepenBf.tau",
+        "details": [
+          "Finset.inf"
+        ],
+        "kind": "junk_value_api"
+      }
+    ],
+    "nonvacuity": {
+      "Arxiv221000383MinimallDeepenBf.chordal_deletion_algorithm": "True",
+      "Arxiv221000383MinimallDeepenBf.chordal_polynomial": "True",
+      "Arxiv221000383MinimallDeepenBf.chordal_toughness_deletion": "∃ (_ : Arxiv221000383MinimallDeepenBf.KatonaVarga), True",
+      "Arxiv221000383MinimallDeepenBf.inC_polyTime": "True",
+      "Arxiv221000383MinimallDeepenBf.no_polynomial_decision": "∃ (_ : Arxiv221000383MinimallDeepenBf.KatonaVarga), True",
+      "Arxiv221000383MinimallDeepenBf.no_polynomial_factor": "∃ (_ : Arxiv221000383MinimallDeepenBf.KatonaVarga), True",
+      "Arxiv221000383MinimallDeepenBf.preserve_C_coNPComplete": "∃ (_ : Arxiv221000383MinimallDeepenBf.KatonaVarga), True",
+      "Arxiv221000383MinimallDeepenBf.preserve_C_coNPComplete_promise": "∃ (_ : Arxiv221000383MinimallDeepenBf.KatonaVarga), True",
+      "Arxiv221000383MinimallDeepenBf.preserve_coNPComplete": "∃ (_ : Arxiv221000383MinimallDeepenBf.KatonaVarga), True",
+      "Arxiv221000383MinimallDeepenBf.preserve_inCoNP": "True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "Arxiv221000383MinimallDeepenBf.chordal_deletion_algorithm": "0a57226e20fa5d46457104031fe92a92df67410b995e8897bc72f4346ac2eef6",
+      "Arxiv221000383MinimallDeepenBf.chordal_polynomial": "3f454975a9cc1381e2652d5949c0c2bad5f90296193a2f05cb37fd011a6c18f2",
+      "Arxiv221000383MinimallDeepenBf.chordal_toughness_deletion": "ecf222f11e6b186452bae19cf7489a06c775260cf0dc992a0df7bac24bd6feba",
+      "Arxiv221000383MinimallDeepenBf.inC_polyTime": "dd5b3800abb9be9da7602de82518f8823dc2fb617bfa95bba20ea3008bacb395",
+      "Arxiv221000383MinimallDeepenBf.no_polynomial_decision": "29e778ca8f0a250937ecb29ad7b25e749c3fc31b6b047c416e58ef709130acc6",
+      "Arxiv221000383MinimallDeepenBf.no_polynomial_factor": "64275e8d32de86226f8f129d02316368cd6a98d5d37c30311cf5592d6a5829df",
+      "Arxiv221000383MinimallDeepenBf.preserve_C_coNPComplete": "eee781180c23cf1a3f3b0543f5ac397485bb68177e56ea9cfb7b254b7dc22679",
+      "Arxiv221000383MinimallDeepenBf.preserve_C_coNPComplete_promise": "c56db840ec30bec44f8064ee60d4922cbcf6a3e98917262e9d811ef0d59c8eba",
+      "Arxiv221000383MinimallDeepenBf.preserve_coNPComplete": "1fac3e989ea8b3f810dd9009158b779d9371494ea1f5ed54556454ffe884ee68",
+      "Arxiv221000383MinimallDeepenBf.preserve_inCoNP": "b564487793be5785930dddde5c5190248f7dadf62ea960dec4768327e1773d5b"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "Arxiv221000383MinimallDeepenBf"
+}

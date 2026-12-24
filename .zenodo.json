@@ -1,0 +1,151 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Toughness of chordal graphs after edge deletions: an FPT algorithm and coNP-hardness of preservation",
+  "description": "A cut S of H leaves c(H−S) ≥ 2 components. Over these cuts, toughness is the minimum of |S|/c(H−S) and scattering number the maximum of c(H−S) − |S|. Without cuts the values are +∞ and −∞, respectively. For chordal G on n vertices and F⊆E(G), one Turing machine computes both values for G−F and an optimal toughness cut (if one exists) within C 2^(3|F|)(n+1)^k steps. For G itself, these outputs and all individually toughness-preserving edges take polynomial time. Deciding whether deleting F preserves toughness is in coNP. It is coNP-complete even for split graphs with clique K, independent complement V(G)∖K, F exactly the edges inside K, and toughness one both initially and after deleting any single e∈F. This class is polynomial-time recognizable. Unless P=coNP, no polynomial factor in |F| can replace the exponential. Hardness and this lower bound assume Katona and Varga’s coNP-completeness theorem for 1-toughness on 6-regular bipartite graphs. Lean proves 10 of 10 compared theorems, six under this premise. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/chordal-toughness-under-edge-deletions",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "graph toughness",
+    "scattering number",
+    "chordal graphs",
+    "split graphs",
+    "parameterized complexity",
+    "coNP-completeness",
+    "math.CO",
+    "cs.DS",
+    "cs.CC",
+    "cs.DM",
+    "MSC 2020: 05C40",
+    "MSC 2020: 05C85",
+    "MSC 2020: 68Q17",
+    "MSC 2020: 68Q25"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/chordal-toughness-under-edge-deletions",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "arXiv:1910.08752",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2210.00383",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1802.00055",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2101.02095",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1301.5953",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2209.00376",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2603.05100",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1007/s00373-006-0649-0",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/S0012-365X(98)00156-3",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/0166-218X(90)90001-S",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1287/mnsc.22.11.1268",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.2140/pjm.1965.15.835",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/BF02992776",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/0012-365X(95)00190-8",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.1016/j.dam.2019.01.004",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://dspacemainprd01.lib.uwaterloo.ca/server/api/core/bitstreams/dd30b741-670e-4b44-b805-8f6552aa2559/content",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.1080/00207160701365721",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1111/itor.12319",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://research.utwente.nl/files/6412568/362-1405-1-PB.pdf",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://doi.org/10.7151/dmgt.2372",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.24765187",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.24907387",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    }
+  ],
+  "notes": "Unrefereed. Generated and checked by AI systems."
+}

@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Arxiv221000383MinimallDeepenBf.chordal_deletion_algorithm",
+    "Arxiv221000383MinimallDeepenBf.chordal_polynomial",
+    "Arxiv221000383MinimallDeepenBf.preserve_inCoNP",
+    "Arxiv221000383MinimallDeepenBf.inC_polyTime",
+    "Arxiv221000383MinimallDeepenBf.preserve_coNPComplete",
+    "Arxiv221000383MinimallDeepenBf.preserve_C_coNPComplete",
+    "Arxiv221000383MinimallDeepenBf.preserve_C_coNPComplete_promise",
+    "Arxiv221000383MinimallDeepenBf.no_polynomial_factor",
+    "Arxiv221000383MinimallDeepenBf.no_polynomial_decision",
+    "Arxiv221000383MinimallDeepenBf.chordal_toughness_deletion"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

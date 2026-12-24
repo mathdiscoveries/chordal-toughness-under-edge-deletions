@@ -1,0 +1,541 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "Arxiv221000383MinimallDeepenBf.CTriple",
+      "type": "Type",
+      "value": "{ x : Arxiv221000383MinimallDeepenBf.Triple // Arxiv221000383MinimallDeepenBf.InC x.graph x.K x.F }"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv221000383MinimallDeepenBf.Chordal",
+      "type": "{n : ℕ} → SimpleGraph (Fin n) → Prop",
+      "value": "fun {n : ℕ} (H : SimpleGraph (Fin n)) => ∀ (m : ℕ), 4 ≤ m → IsEmpty (SimpleGraph.cycleGraph m ↪g H)"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "n",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "graph",
+              "type": "SimpleGraph (Fin n)"
+            },
+            {
+              "binder": "explicit",
+              "name": "F",
+              "type": "Finset (Sym2 (Fin n))"
+            }
+          ],
+          "name": "Arxiv221000383MinimallDeepenBf.Deletion.mk",
+          "type": "(n : ℕ) → SimpleGraph (Fin n) → Finset (Sym2 (Fin n)) → Arxiv221000383MinimallDeepenBf.Deletion"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "n",
+          "projection": "Arxiv221000383MinimallDeepenBf.Deletion.n",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "graph",
+          "projection": "Arxiv221000383MinimallDeepenBf.Deletion.graph",
+          "type": "SimpleGraph (Fin n)"
+        },
+        {
+          "binder": "explicit",
+          "name": "F",
+          "projection": "Arxiv221000383MinimallDeepenBf.Deletion.F",
+          "type": "Finset (Sym2 (Fin n))"
+        }
+      ],
+      "kind": "structure",
+      "name": "Arxiv221000383MinimallDeepenBf.Deletion",
+      "type": "Type"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "n",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "graph",
+              "type": "SimpleGraph (Fin n)"
+            }
+          ],
+          "name": "Arxiv221000383MinimallDeepenBf.FinGraph.mk",
+          "type": "(n : ℕ) → SimpleGraph (Fin n) → Arxiv221000383MinimallDeepenBf.FinGraph"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "n",
+          "projection": "Arxiv221000383MinimallDeepenBf.FinGraph.n",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "graph",
+          "projection": "Arxiv221000383MinimallDeepenBf.FinGraph.graph",
+          "type": "SimpleGraph (Fin n)"
+        }
+      ],
+      "kind": "structure",
+      "name": "Arxiv221000383MinimallDeepenBf.FinGraph",
+      "type": "Type"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "clique",
+              "type": "G.IsClique ↑K",
+              "type_typed": "G.IsClique (↑K : Set (Fin n))"
+            },
+            {
+              "binder": "explicit",
+              "name": "indep",
+              "type": "∀ (u v : Fin n), u ∉ K → v ∉ K → ¬G.Adj u v"
+            },
+            {
+              "binder": "explicit",
+              "name": "all_clique_edges",
+              "type": "∀ (e : Sym2 (Fin n)), e ∈ F ↔ e ∈ G.edgeSet ∧ ∀ v ∈ e, v ∈ K"
+            },
+            {
+              "binder": "explicit",
+              "name": "tau_one",
+              "type": "Arxiv221000383MinimallDeepenBf.tau G = 1"
+            },
+            {
+              "binder": "explicit",
+              "name": "single",
+              "type": "∀ e ∈ F, Arxiv221000383MinimallDeepenBf.tau (Arxiv221000383MinimallDeepenBf.del G {e}) = 1"
+            }
+          ],
+          "name": "Arxiv221000383MinimallDeepenBf.InC.mk",
+          "type": "∀ {n : ℕ} {G : SimpleGraph (Fin n)} {K : Finset (Fin n)} {F : Finset (Sym2 (Fin n))},\n  G.IsClique ↑K →\n    (∀ (u v : Fin n), u ∉ K → v ∉ K → ¬G.Adj u v) →\n      (∀ (e : Sym2 (Fin n)), e ∈ F ↔ e ∈ G.edgeSet ∧ ∀ v ∈ e, v ∈ K) →\n        Arxiv221000383MinimallDeepenBf.tau G = 1 →\n          (∀ e ∈ F, Arxiv221000383MinimallDeepenBf.tau (Arxiv221000383MinimallDeepenBf.del G {e}) = 1) →\n            Arxiv221000383MinimallDeepenBf.InC G K F"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "clique",
+          "projection": "Arxiv221000383MinimallDeepenBf.InC.clique",
+          "type": "G.IsClique ↑K",
+          "type_typed": "G.IsClique (↑K : Set (Fin n))"
+        },
+        {
+          "binder": "explicit",
+          "name": "indep",
+          "projection": "Arxiv221000383MinimallDeepenBf.InC.indep",
+          "type": "∀ (u v : Fin n), u ∉ K → v ∉ K → ¬G.Adj u v"
+        },
+        {
+          "binder": "explicit",
+          "name": "all_clique_edges",
+          "projection": "Arxiv221000383MinimallDeepenBf.InC.all_clique_edges",
+          "type": "∀ (e : Sym2 (Fin n)), e ∈ F ↔ e ∈ G.edgeSet ∧ ∀ v ∈ e, v ∈ K"
+        },
+        {
+          "binder": "explicit",
+          "name": "tau_one",
+          "projection": "Arxiv221000383MinimallDeepenBf.InC.tau_one",
+          "type": "Arxiv221000383MinimallDeepenBf.tau G = 1"
+        },
+        {
+          "binder": "explicit",
+          "name": "single",
+          "projection": "Arxiv221000383MinimallDeepenBf.InC.single",
+          "type": "∀ e ∈ F, Arxiv221000383MinimallDeepenBf.tau (Arxiv221000383MinimallDeepenBf.del G {e}) = 1"
+        }
+      ],
+      "kind": "structure",
+      "name": "Arxiv221000383MinimallDeepenBf.InC",
+      "type": "{n : ℕ} → SimpleGraph (Fin n) → Finset (Fin n) → Finset (Sym2 (Fin n)) → Prop"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv221000383MinimallDeepenBf.InCoNP",
+      "type": "{α : Type} → (α → List Bool) → (α → Prop) → Prop",
+      "value": "fun {α : Type} (enc : α → List Bool) (P : α → Prop) => Arxiv221000383MinimallDeepenBf.InNP enc fun (a : α) => ¬P a"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv221000383MinimallDeepenBf.InNP",
+      "type": "{α : Type} → (α → List Bool) → (α → Prop) → Prop",
+      "value": "fun {α : Type} (enc : α → List Bool) (P : α → Prop) =>\n  ∃ (p : Polynomial ℕ) (V : α × List Bool → Bool),\n    Nonempty\n        (Turing.TM2ComputableInPolyTime\n          (fun (a : α × List Bool) => Arxiv221000383MinimallDeepenBf.pairCode (enc a.1) a.2) Computability.encodeBool\n          V) ∧\n      ∀ (a : α), P a ↔ ∃ (c : List Bool), c.length ≤ Polynomial.eval (enc a).length p ∧ V (a, c) = true"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv221000383MinimallDeepenBf.IsCoNPComplete",
+      "type": "{α : Type} → (α → List Bool) → (α → Prop) → Prop",
+      "value": "fun {α : Type} (enc : α → List Bool) (P : α → Prop) =>\n  Arxiv221000383MinimallDeepenBf.InCoNP enc P ∧ Arxiv221000383MinimallDeepenBf.NPHard enc fun (a : α) => ¬P a"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv221000383MinimallDeepenBf.IsCut",
+      "type": "{n : ℕ} → SimpleGraph (Fin n) → Finset (Fin n) → Prop",
+      "value": "fun {n : ℕ} (H : SimpleGraph (Fin n)) (S : Finset (Fin n)) => 2 ≤ Arxiv221000383MinimallDeepenBf.comps H S"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv221000383MinimallDeepenBf.KatonaVarga",
+      "type": "Prop",
+      "value": "Arxiv221000383MinimallDeepenBf.IsCoNPComplete Arxiv221000383MinimallDeepenBf.encRegBip\n  fun (B : Arxiv221000383MinimallDeepenBf.RegBip) => 1 ≤ Arxiv221000383MinimallDeepenBf.tau (↑B).graph",
+      "value_typed": "Arxiv221000383MinimallDeepenBf.IsCoNPComplete Arxiv221000383MinimallDeepenBf.encRegBip\n  fun (B : Arxiv221000383MinimallDeepenBf.RegBip) =>\n  1 ≤ Arxiv221000383MinimallDeepenBf.tau (↑B : Arxiv221000383MinimallDeepenBf.FinGraph).graph"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv221000383MinimallDeepenBf.NPHard",
+      "type": "{α : Type} → (α → List Bool) → (α → Prop) → Prop",
+      "value": "fun {α : Type} (enc : α → List Bool) (P : α → Prop) =>\n  ∀ (L : List Bool → Prop),\n    Arxiv221000383MinimallDeepenBf.InNP (fun (x : List Bool) => x) L →\n      ∃ (f : List Bool → α),\n        Nonempty (Turing.TM2ComputableInPolyTime (fun (x : List Bool) => x) enc f) ∧ ∀ (x : List Bool), L x ↔ P (f x)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "Arxiv221000383MinimallDeepenBf.OptimalCut",
+      "type": "{n : ℕ} → SimpleGraph (Fin n) → Option (Finset (Fin n)) → Prop",
+      "value": "fun {n : ℕ} (H : SimpleGraph (Fin n)) (x : Option (Finset (Fin n))) =>\n  match x with\n  | none => Arxiv221000383MinimallDeepenBf.tau H = ⊤\n  | some T =>\n    Arxiv221000383MinimallDeepenBf.IsCut H T ∧\n      Arxiv221000383MinimallDeepenBf.tau H = ↑(↑T.card / ↑(Arxiv221000383MinimallDeepenBf.comps H T))",
+      "value_typed": "fun {n : ℕ} (H : SimpleGraph (Fin n)) (x : Option (Finset (Fin n))) =>\n  match x with\n  | none => Arxiv221000383MinimallDeepenBf.tau H = ⊤\n  | some T =>\n    Arxiv221000383MinimallDeepenBf.IsCut H T ∧\n      Arxiv221000383MinimallDeepenBf.tau H =\n        (↑((↑T.card : ℚ) / (↑(Arxiv221000383MinimallDeepenBf.comps H T) : ℚ)) : WithTop ℚ)"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv221000383MinimallDeepenBf.PolyTimeDecidable",
+      "type": "{α : Type} → (α → List Bool) → (α → Prop) → Prop",
+      "value": "fun {α : Type} (enc : α → List Bool) (P : α → Prop) =>\n  ∃ (f : α → Bool),\n    Nonempty (Turing.TM2ComputableInPolyTime enc Computability.encodeBool f) ∧ ∀ (a : α), P a ↔ f a = true"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv221000383MinimallDeepenBf.Preserve",
+      "type": "Arxiv221000383MinimallDeepenBf.Deletion → Prop",
+      "value": "fun (x : Arxiv221000383MinimallDeepenBf.Deletion) =>\n  Arxiv221000383MinimallDeepenBf.Chordal x.graph ∧\n    ↑x.F ⊆ x.graph.edgeSet ∧\n      Arxiv221000383MinimallDeepenBf.tau (Arxiv221000383MinimallDeepenBf.del x.graph x.F) =\n        Arxiv221000383MinimallDeepenBf.tau x.graph",
+      "value_typed": "fun (x : Arxiv221000383MinimallDeepenBf.Deletion) =>\n  Arxiv221000383MinimallDeepenBf.Chordal x.graph ∧\n    (↑x.F : Set (Sym2 (Fin x.n))) ⊆ x.graph.edgeSet ∧\n      Arxiv221000383MinimallDeepenBf.tau (Arxiv221000383MinimallDeepenBf.del x.graph x.F) =\n        Arxiv221000383MinimallDeepenBf.tau x.graph"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv221000383MinimallDeepenBf.RegBip",
+      "type": "Type",
+      "value": "{ Γ : Arxiv221000383MinimallDeepenBf.FinGraph //\n  (∀ (v : Fin Γ.n), (Γ.graph.neighborSet v).ncard = 6) ∧ Γ.graph.IsBipartite }"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv221000383MinimallDeepenBf.SolvesWithin",
+      "type": "{α : Type} → (α → List Bool) → (α → Prop) → (α → List Bool → Prop) → (α → ℕ) → Prop",
+      "value": "fun {α : Type} (enc : α → List Bool) (P : α → Prop) (R : α → List Bool → Prop) (T : α → ℕ) =>\n  ∃ (M : Turing.TM2ComputableAux Bool Bool),\n    ∀ (a : α),\n      P a →\n        ∃ (y : List Bool),\n          R a y ∧\n            Nonempty\n              (Turing.TM2OutputsInTime M.tm (List.map M.inputAlphabet.invFun (enc a))\n                (some (List.map M.outputAlphabet.invFun y)) (T a))"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "n",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "graph",
+              "type": "SimpleGraph (Fin n)"
+            },
+            {
+              "binder": "explicit",
+              "name": "K",
+              "type": "Finset (Fin n)"
+            },
+            {
+              "binder": "explicit",
+              "name": "F",
+              "type": "Finset (Sym2 (Fin n))"
+            }
+          ],
+          "name": "Arxiv221000383MinimallDeepenBf.Triple.mk",
+          "type": "(n : ℕ) → SimpleGraph (Fin n) → Finset (Fin n) → Finset (Sym2 (Fin n)) → Arxiv221000383MinimallDeepenBf.Triple"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "n",
+          "projection": "Arxiv221000383MinimallDeepenBf.Triple.n",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "graph",
+          "projection": "Arxiv221000383MinimallDeepenBf.Triple.graph",
+          "type": "SimpleGraph (Fin n)"
+        },
+        {
+          "binder": "explicit",
+          "name": "K",
+          "projection": "Arxiv221000383MinimallDeepenBf.Triple.K",
+          "type": "Finset (Fin n)"
+        },
+        {
+          "binder": "explicit",
+          "name": "F",
+          "projection": "Arxiv221000383MinimallDeepenBf.Triple.F",
+          "type": "Finset (Sym2 (Fin n))"
+        }
+      ],
+      "kind": "structure",
+      "name": "Arxiv221000383MinimallDeepenBf.Triple",
+      "type": "Type"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv221000383MinimallDeepenBf.comps",
+      "type": "{n : ℕ} → SimpleGraph (Fin n) → Finset (Fin n) → ℕ",
+      "value": "fun {n : ℕ} (H : SimpleGraph (Fin n)) (S : Finset (Fin n)) =>\n  Nat.card (SimpleGraph.induce {v : Fin n | v ∉ S} H).ConnectedComponent"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv221000383MinimallDeepenBf.cutCode",
+      "type": "{n : ℕ} → Option (Finset (Fin n)) → List Bool",
+      "value": "fun {n : ℕ} (x : Option (Finset (Fin n))) =>\n  match x with\n  | none => [false]\n  | some T => true :: Arxiv221000383MinimallDeepenBf.marks fun (x : Fin n) => x ∈ T"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv221000383MinimallDeepenBf.del",
+      "type": "{n : ℕ} → SimpleGraph (Fin n) → Finset (Sym2 (Fin n)) → SimpleGraph (Fin n)",
+      "value": "fun {n : ℕ} (H : SimpleGraph (Fin n)) (F : Finset (Sym2 (Fin n))) => H.deleteEdges ↑F",
+      "value_typed": "fun {n : ℕ} (H : SimpleGraph (Fin n)) (F : Finset (Sym2 (Fin n))) => H.deleteEdges (↑F : Set (Sym2 (Fin n)))"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv221000383MinimallDeepenBf.encC",
+      "type": "Arxiv221000383MinimallDeepenBf.CTriple → List Bool",
+      "value": "fun (x : Arxiv221000383MinimallDeepenBf.CTriple) => Arxiv221000383MinimallDeepenBf.encTriple ↑x",
+      "value_typed": "fun (x : Arxiv221000383MinimallDeepenBf.CTriple) =>\n  Arxiv221000383MinimallDeepenBf.encTriple (↑x : Arxiv221000383MinimallDeepenBf.Triple)"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv221000383MinimallDeepenBf.encDel",
+      "type": "Arxiv221000383MinimallDeepenBf.Deletion → List Bool",
+      "value": "fun (x : Arxiv221000383MinimallDeepenBf.Deletion) =>\n  Arxiv221000383MinimallDeepenBf.encGraph { n := x.n, graph := x.graph } ++\n    Arxiv221000383MinimallDeepenBf.rows fun (u v : Fin x.n) => s(u, v) ∈ x.F"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv221000383MinimallDeepenBf.encGraph",
+      "type": "Arxiv221000383MinimallDeepenBf.FinGraph → List Bool",
+      "value": "fun (Γ : Arxiv221000383MinimallDeepenBf.FinGraph) =>\n  List.replicate Γ.n true ++ false :: Arxiv221000383MinimallDeepenBf.rows Γ.graph.Adj"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv221000383MinimallDeepenBf.encRegBip",
+      "type": "Arxiv221000383MinimallDeepenBf.RegBip → List Bool",
+      "value": "fun (B : Arxiv221000383MinimallDeepenBf.RegBip) => Arxiv221000383MinimallDeepenBf.encGraph ↑B",
+      "value_typed": "fun (B : Arxiv221000383MinimallDeepenBf.RegBip) =>\n  Arxiv221000383MinimallDeepenBf.encGraph (↑B : Arxiv221000383MinimallDeepenBf.FinGraph)"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv221000383MinimallDeepenBf.encTriple",
+      "type": "Arxiv221000383MinimallDeepenBf.Triple → List Bool",
+      "value": "fun (x : Arxiv221000383MinimallDeepenBf.Triple) =>\n  (Arxiv221000383MinimallDeepenBf.encGraph { n := x.n, graph := x.graph } ++\n      Arxiv221000383MinimallDeepenBf.marks fun (x_1 : Fin x.n) => x_1 ∈ x.K) ++\n    Arxiv221000383MinimallDeepenBf.rows fun (u v : Fin x.n) => s(u, v) ∈ x.F"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv221000383MinimallDeepenBf.intCode",
+      "type": "ℤ → List Bool",
+      "value": "fun (z : ℤ) => [decide (z < 0)] ++ Arxiv221000383MinimallDeepenBf.natCode z.natAbs"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv221000383MinimallDeepenBf.marks",
+      "type": "{n : ℕ} → (Fin n → Prop) → List Bool",
+      "value": "fun {n : ℕ} (p : Fin n → Prop) => List.map (fun (v : Fin n) => decide (p v)) (List.finRange n)"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv221000383MinimallDeepenBf.natCode",
+      "type": "ℕ → List Bool",
+      "value": "fun (n : ℕ) => List.replicate n.bits.length true ++ [false] ++ n.bits"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv221000383MinimallDeepenBf.pairCode",
+      "type": "List Bool → List Bool → List Bool",
+      "value": "fun (x c : List Bool) => List.flatMap (fun (b : Bool) => [true, b]) x ++ false :: c"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv221000383MinimallDeepenBf.ratCode",
+      "type": "ℚ → List Bool",
+      "value": "fun (x : ℚ) =>\n  [decide (x.num < 0)] ++ Arxiv221000383MinimallDeepenBf.natCode x.num.natAbs ++\n    Arxiv221000383MinimallDeepenBf.natCode x.den"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv221000383MinimallDeepenBf.rows",
+      "type": "{n : ℕ} → (Fin n → Fin n → Prop) → List Bool",
+      "value": "fun {n : ℕ} (p : Fin n → Fin n → Prop) =>\n  List.flatMap (fun (u : Fin n) => List.map (fun (v : Fin n) => decide (p u v)) (List.finRange n)) (List.finRange n)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "Arxiv221000383MinimallDeepenBf.sc",
+      "type": "{n : ℕ} → SimpleGraph (Fin n) → WithBot ℤ",
+      "value": "fun {n : ℕ} (H : SimpleGraph (Fin n)) =>\n  (Finset.filter (Arxiv221000383MinimallDeepenBf.IsCut H) Finset.univ).sup fun (S : Finset (Fin n)) =>\n    ↑(↑(Arxiv221000383MinimallDeepenBf.comps H S) - ↑S.card)",
+      "value_typed": "fun {n : ℕ} (H : SimpleGraph (Fin n)) =>\n  (Finset.filter (Arxiv221000383MinimallDeepenBf.IsCut H) Finset.univ).sup fun (S : Finset (Fin n)) =>\n    (↑((↑(Arxiv221000383MinimallDeepenBf.comps H S) : ℤ) - (↑S.card : ℤ)) : WithBot ℤ)"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv221000383MinimallDeepenBf.scCode",
+      "type": "WithBot ℤ → List Bool",
+      "value": "fun (x : WithBot ℤ) =>\n  match x with\n  | none => [false]\n  | some z => true :: Arxiv221000383MinimallDeepenBf.intCode z"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "Arxiv221000383MinimallDeepenBf.tau",
+      "type": "{n : ℕ} → SimpleGraph (Fin n) → WithTop ℚ",
+      "value": "fun {n : ℕ} (H : SimpleGraph (Fin n)) =>\n  (Finset.filter (Arxiv221000383MinimallDeepenBf.IsCut H) Finset.univ).inf fun (S : Finset (Fin n)) =>\n    ↑(↑S.card / ↑(Arxiv221000383MinimallDeepenBf.comps H S))",
+      "value_typed": "fun {n : ℕ} (H : SimpleGraph (Fin n)) =>\n  (Finset.filter (Arxiv221000383MinimallDeepenBf.IsCut H) Finset.univ).inf fun (S : Finset (Fin n)) =>\n    (↑((↑S.card : ℚ) / (↑(Arxiv221000383MinimallDeepenBf.comps H S) : ℚ)) : WithTop ℚ)"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv221000383MinimallDeepenBf.tauCode",
+      "type": "WithTop ℚ → List Bool",
+      "value": "fun (x : WithTop ℚ) =>\n  match x with\n  | none => [false]\n  | some q => true :: Arxiv221000383MinimallDeepenBf.ratCode q"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "Arxiv221000383MinimallDeepenBf.KatonaVarga",
+      "details": [
+        "Set.ncard"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "Arxiv221000383MinimallDeepenBf.OptimalCut",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "Arxiv221000383MinimallDeepenBf.RegBip",
+      "details": [
+        "Set.ncard"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "Arxiv221000383MinimallDeepenBf.comps",
+      "details": [
+        "Nat.card"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "Arxiv221000383MinimallDeepenBf.encRegBip",
+      "details": [
+        "Set.ncard"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "Arxiv221000383MinimallDeepenBf.sc",
+      "details": [
+        "Finset.sup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "Arxiv221000383MinimallDeepenBf.tau",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "Arxiv221000383MinimallDeepenBf.tau",
+      "details": [
+        "Finset.inf"
+      ],
+      "kind": "junk_value_api"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "Arxiv221000383MinimallDeepenBf.chordal_deletion_algorithm",
+      "statement": "∃ (C : ℕ) (k : ℕ), Arxiv221000383MinimallDeepenBf.SolvesWithin Arxiv221000383MinimallDeepenBf.encDel (fun (x : Arxiv221000383MinimallDeepenBf.Deletion) => Arxiv221000383MinimallDeepenBf.Chordal x.graph ∧ ↑x.F ⊆ x.graph.edgeSet) (fun (x : Arxiv221000383MinimallDeepenBf.Deletion) (y : List Bool) => ∃ (S : Option (Finset (Fin x.n))), Arxiv221000383MinimallDeepenBf.OptimalCut (Arxiv221000383MinimallDeepenBf.del x.graph x.F) S ∧ y = Arxiv221000383MinimallDeepenBf.tauCode (Arxiv221000383MinimallDeepenBf.tau (Arxiv221000383MinimallDeepenBf.del x.graph x.F)) ++ Arxiv221000383MinimallDeepenBf.scCode (Arxiv221000383MinimallDeepenBf.sc (Arxiv221000383MinimallDeepenBf.del x.graph x.F)) ++ Arxiv221000383MinimallDeepenBf.cutCode S) fun (x : Arxiv221000383MinimallDeepenBf.Deletion) => C * 2 ^ (3 * x.F.card) * (x.n + 1) ^ k",
+      "statement_sha256": "0a57226e20fa5d46457104031fe92a92df67410b995e8897bc72f4346ac2eef6",
+      "statement_typed": "∃ (C : ℕ) (k : ℕ), Arxiv221000383MinimallDeepenBf.SolvesWithin Arxiv221000383MinimallDeepenBf.encDel (fun (x : Arxiv221000383MinimallDeepenBf.Deletion) => Arxiv221000383MinimallDeepenBf.Chordal x.graph ∧ (↑x.F : Set (Sym2 (Fin x.n))) ⊆ x.graph.edgeSet) (fun (x : Arxiv221000383MinimallDeepenBf.Deletion) (y : List Bool) => ∃ (S : Option (Finset (Fin x.n))), Arxiv221000383MinimallDeepenBf.OptimalCut (Arxiv221000383MinimallDeepenBf.del x.graph x.F) S ∧ y = Arxiv221000383MinimallDeepenBf.tauCode (Arxiv221000383MinimallDeepenBf.tau (Arxiv221000383MinimallDeepenBf.del x.graph x.F)) ++ Arxiv221000383MinimallDeepenBf.scCode (Arxiv221000383MinimallDeepenBf.sc (Arxiv221000383MinimallDeepenBf.del x.graph x.F)) ++ Arxiv221000383MinimallDeepenBf.cutCode S) fun (x : Arxiv221000383MinimallDeepenBf.Deletion) => C * 2 ^ (3 * x.F.card) * (x.n + 1) ^ k"
+    },
+    {
+      "name": "Arxiv221000383MinimallDeepenBf.chordal_polynomial",
+      "statement": "∃ (C : ℕ) (k : ℕ), Arxiv221000383MinimallDeepenBf.SolvesWithin Arxiv221000383MinimallDeepenBf.encGraph (fun (Γ : Arxiv221000383MinimallDeepenBf.FinGraph) => Arxiv221000383MinimallDeepenBf.Chordal Γ.graph) (fun (Γ : Arxiv221000383MinimallDeepenBf.FinGraph) (y : List Bool) => ∃ (S : Option (Finset (Fin Γ.n))), Arxiv221000383MinimallDeepenBf.OptimalCut Γ.graph S ∧ y = Arxiv221000383MinimallDeepenBf.tauCode (Arxiv221000383MinimallDeepenBf.tau Γ.graph) ++ Arxiv221000383MinimallDeepenBf.cutCode S ++ Arxiv221000383MinimallDeepenBf.scCode (Arxiv221000383MinimallDeepenBf.sc Γ.graph) ++ Arxiv221000383MinimallDeepenBf.rows fun (u v : Fin Γ.n) => Γ.graph.Adj u v ∧ Arxiv221000383MinimallDeepenBf.tau (Arxiv221000383MinimallDeepenBf.del Γ.graph {s(u, v)}) = Arxiv221000383MinimallDeepenBf.tau Γ.graph) fun (Γ : Arxiv221000383MinimallDeepenBf.FinGraph) => C * (Γ.n + 1) ^ k",
+      "statement_sha256": "3f454975a9cc1381e2652d5949c0c2bad5f90296193a2f05cb37fd011a6c18f2"
+    },
+    {
+      "name": "Arxiv221000383MinimallDeepenBf.chordal_toughness_deletion",
+      "statement": "Arxiv221000383MinimallDeepenBf.KatonaVarga → (∃ (C : ℕ) (k : ℕ), Arxiv221000383MinimallDeepenBf.SolvesWithin Arxiv221000383MinimallDeepenBf.encDel (fun (x : Arxiv221000383MinimallDeepenBf.Deletion) => Arxiv221000383MinimallDeepenBf.Chordal x.graph ∧ ↑x.F ⊆ x.graph.edgeSet) (fun (x : Arxiv221000383MinimallDeepenBf.Deletion) (y : List Bool) => ∃ (S : Option (Finset (Fin x.n))), Arxiv221000383MinimallDeepenBf.OptimalCut (Arxiv221000383MinimallDeepenBf.del x.graph x.F) S ∧ y = Arxiv221000383MinimallDeepenBf.tauCode (Arxiv221000383MinimallDeepenBf.tau (Arxiv221000383MinimallDeepenBf.del x.graph x.F)) ++ Arxiv221000383MinimallDeepenBf.scCode (Arxiv221000383MinimallDeepenBf.sc (Arxiv221000383MinimallDeepenBf.del x.graph x.F)) ++ Arxiv221000383MinimallDeepenBf.cutCode S) fun (x : Arxiv221000383MinimallDeepenBf.Deletion) => C * 2 ^ (3 * x.F.card) * (x.n + 1) ^ k) ∧ (∃ (C : ℕ) (k : ℕ), Arxiv221000383MinimallDeepenBf.SolvesWithin Arxiv221000383MinimallDeepenBf.encGraph (fun (Γ : Arxiv221000383MinimallDeepenBf.FinGraph) => Arxiv221000383MinimallDeepenBf.Chordal Γ.graph) (fun (Γ : Arxiv221000383MinimallDeepenBf.FinGraph) (y : List Bool) => ∃ (S : Option (Finset (Fin Γ.n))), Arxiv221000383MinimallDeepenBf.OptimalCut Γ.graph S ∧ y = Arxiv221000383MinimallDeepenBf.tauCode (Arxiv221000383MinimallDeepenBf.tau Γ.graph) ++ Arxiv221000383MinimallDeepenBf.cutCode S ++ Arxiv221000383MinimallDeepenBf.scCode (Arxiv221000383MinimallDeepenBf.sc Γ.graph) ++ Arxiv221000383MinimallDeepenBf.rows fun (u v : Fin Γ.n) => Γ.graph.Adj u v ∧ Arxiv221000383MinimallDeepenBf.tau (Arxiv221000383MinimallDeepenBf.del Γ.graph {s(u, v)}) = Arxiv221000383MinimallDeepenBf.tau Γ.graph) fun (Γ : Arxiv221000383MinimallDeepenBf.FinGraph) => C * (Γ.n + 1) ^ k) ∧ Arxiv221000383MinimallDeepenBf.InCoNP Arxiv221000383MinimallDeepenBf.encDel Arxiv221000383MinimallDeepenBf.Preserve ∧ Arxiv221000383MinimallDeepenBf.IsCoNPComplete Arxiv221000383MinimallDeepenBf.encDel Arxiv221000383MinimallDeepenBf.Preserve ∧ (Arxiv221000383MinimallDeepenBf.PolyTimeDecidable Arxiv221000383MinimallDeepenBf.encTriple fun (x : Arxiv221000383MinimallDeepenBf.Triple) => Arxiv221000383MinimallDeepenBf.InC x.graph x.K x.F) ∧ (Arxiv221000383MinimallDeepenBf.IsCoNPComplete Arxiv221000383MinimallDeepenBf.encTriple fun (x : Arxiv221000383MinimallDeepenBf.Triple) => Arxiv221000383MinimallDeepenBf.InC x.graph x.K x.F ∧ Arxiv221000383MinimallDeepenBf.tau (Arxiv221000383MinimallDeepenBf.del x.graph x.F) = Arxiv221000383MinimallDeepenBf.tau x.graph) ∧ (Arxiv221000383MinimallDeepenBf.IsCoNPComplete Arxiv221000383MinimallDeepenBf.encC fun (x : Arxiv221000383MinimallDeepenBf.CTriple) => Arxiv221000383MinimallDeepenBf.tau (Arxiv221000383MinimallDeepenBf.del (↑x).graph (↑x).F) = Arxiv221000383MinimallDeepenBf.tau (↑x).graph) ∧ ¬((∃ (C : ℕ) (k : ℕ), Arxiv221000383MinimallDeepenBf.SolvesWithin Arxiv221000383MinimallDeepenBf.encDel (fun (x : Arxiv221000383MinimallDeepenBf.Deletion) => ∃ (K : Finset (Fin x.n)), Arxiv221000383MinimallDeepenBf.InC x.graph K x.F) (fun (x : Arxiv221000383MinimallDeepenBf.Deletion) (y : List Bool) => ∃ (S : Option (Finset (Fin x.n))), Arxiv221000383MinimallDeepenBf.OptimalCut (Arxiv221000383MinimallDeepenBf.del x.graph x.F) S ∧ y = Arxiv221000383MinimallDeepenBf.tauCode (Arxiv221000383MinimallDeepenBf.tau (Arxiv221000383MinimallDeepenBf.del x.graph x.F)) ++ Arxiv221000383MinimallDeepenBf.scCode (Arxiv221000383MinimallDeepenBf.sc (Arxiv221000383MinimallDeepenBf.del x.graph x.F)) ++ Arxiv221000383MinimallDeepenBf.cutCode S) fun (x : Arxiv221000383MinimallDeepenBf.Deletion) => C * (x.F.card + 1) ^ k * (x.n + 1) ^ k) ∧ ¬∀ (L : List Bool → Prop), Arxiv221000383MinimallDeepenBf.InCoNP (fun (w : List Bool) => w) L → Arxiv221000383MinimallDeepenBf.PolyTimeDecidable (fun (w : List Bool) => w) L)",
+      "statement_sha256": "ecf222f11e6b186452bae19cf7489a06c775260cf0dc992a0df7bac24bd6feba",
+      "statement_typed": "Arxiv221000383MinimallDeepenBf.KatonaVarga → (∃ (C : ℕ) (k : ℕ), Arxiv221000383MinimallDeepenBf.SolvesWithin Arxiv221000383MinimallDeepenBf.encDel (fun (x : Arxiv221000383MinimallDeepenBf.Deletion) => Arxiv221000383MinimallDeepenBf.Chordal x.graph ∧ (↑x.F : Set (Sym2 (Fin x.n))) ⊆ x.graph.edgeSet) (fun (x : Arxiv221000383MinimallDeepenBf.Deletion) (y : List Bool) => ∃ (S : Option (Finset (Fin x.n))), Arxiv221000383MinimallDeepenBf.OptimalCut (Arxiv221000383MinimallDeepenBf.del x.graph x.F) S ∧ y = Arxiv221000383MinimallDeepenBf.tauCode (Arxiv221000383MinimallDeepenBf.tau (Arxiv221000383MinimallDeepenBf.del x.graph x.F)) ++ Arxiv221000383MinimallDeepenBf.scCode (Arxiv221000383MinimallDeepenBf.sc (Arxiv221000383MinimallDeepenBf.del x.graph x.F)) ++ Arxiv221000383MinimallDeepenBf.cutCode S) fun (x : Arxiv221000383MinimallDeepenBf.Deletion) => C * 2 ^ (3 * x.F.card) * (x.n + 1) ^ k) ∧ (∃ (C : ℕ) (k : ℕ), Arxiv221000383MinimallDeepenBf.SolvesWithin Arxiv221000383MinimallDeepenBf.encGraph (fun (Γ : Arxiv221000383MinimallDeepenBf.FinGraph) => Arxiv221000383MinimallDeepenBf.Chordal Γ.graph) (fun (Γ : Arxiv221000383MinimallDeepenBf.FinGraph) (y : List Bool) => ∃ (S : Option (Finset (Fin Γ.n))), Arxiv221000383MinimallDeepenBf.OptimalCut Γ.graph S ∧ y = Arxiv221000383MinimallDeepenBf.tauCode (Arxiv221000383MinimallDeepenBf.tau Γ.graph) ++ Arxiv221000383MinimallDeepenBf.cutCode S ++ Arxiv221000383MinimallDeepenBf.scCode (Arxiv221000383MinimallDeepenBf.sc Γ.graph) ++ Arxiv221000383MinimallDeepenBf.rows fun (u v : Fin Γ.n) => Γ.graph.Adj u v ∧ Arxiv221000383MinimallDeepenBf.tau (Arxiv221000383MinimallDeepenBf.del Γ.graph {s(u, v)}) = Arxiv221000383MinimallDeepenBf.tau Γ.graph) fun (Γ : Arxiv221000383MinimallDeepenBf.FinGraph) => C * (Γ.n + 1) ^ k) ∧ Arxiv221000383MinimallDeepenBf.InCoNP Arxiv221000383MinimallDeepenBf.encDel Arxiv221000383MinimallDeepenBf.Preserve ∧ Arxiv221000383MinimallDeepenBf.IsCoNPComplete Arxiv221000383MinimallDeepenBf.encDel Arxiv221000383MinimallDeepenBf.Preserve ∧ (Arxiv221000383MinimallDeepenBf.PolyTimeDecidable Arxiv221000383MinimallDeepenBf.encTriple fun (x : Arxiv221000383MinimallDeepenBf.Triple) => Arxiv221000383MinimallDeepenBf.InC x.graph x.K x.F) ∧ (Arxiv221000383MinimallDeepenBf.IsCoNPComplete Arxiv221000383MinimallDeepenBf.encTriple fun (x : Arxiv221000383MinimallDeepenBf.Triple) => Arxiv221000383MinimallDeepenBf.InC x.graph x.K x.F ∧ Arxiv221000383MinimallDeepenBf.tau (Arxiv221000383MinimallDeepenBf.del x.graph x.F) = Arxiv221000383MinimallDeepenBf.tau x.graph) ∧ (Arxiv221000383MinimallDeepenBf.IsCoNPComplete Arxiv221000383MinimallDeepenBf.encC fun (x : Arxiv221000383MinimallDeepenBf.CTriple) => Arxiv221000383MinimallDeepenBf.tau (Arxiv221000383MinimallDeepenBf.del (↑x : Arxiv221000383MinimallDeepenBf.Triple).graph (↑x : Arxiv221000383MinimallDeepenBf.Triple).F) = Arxiv221000383MinimallDeepenBf.tau (↑x : Arxiv221000383MinimallDeepenBf.Triple).graph) ∧ ¬((∃ (C : ℕ) (k : ℕ), Arxiv221000383MinimallDeepenBf.SolvesWithin Arxiv221000383MinimallDeepenBf.encDel (fun (x : Arxiv221000383MinimallDeepenBf.Deletion) => ∃ (K : Finset (Fin x.n)), Arxiv221000383MinimallDeepenBf.InC x.graph K x.F) (fun (x : Arxiv221000383MinimallDeepenBf.Deletion) (y : List Bool) => ∃ (S : Option (Finset (Fin x.n))), Arxiv221000383MinimallDeepenBf.OptimalCut (Arxiv221000383MinimallDeepenBf.del x.graph x.F) S ∧ y = Arxiv221000383MinimallDeepenBf.tauCode (Arxiv221000383MinimallDeepenBf.tau (Arxiv221000383MinimallDeepenBf.del x.graph x.F)) ++ Arxiv221000383MinimallDeepenBf.scCode (Arxiv221000383MinimallDeepenBf.sc (Arxiv221000383MinimallDeepenBf.del x.graph x.F)) ++ Arxiv221000383MinimallDeepenBf.cutCode S) fun (x : Arxiv221000383MinimallDeepenBf.Deletion) => C * (x.F.card + 1) ^ k * (x.n + 1) ^ k) ∧ ¬∀ (L : List Bool → Prop), Arxiv221000383MinimallDeepenBf.InCoNP (fun (w : List Bool) => w) L → Arxiv221000383MinimallDeepenBf.PolyTimeDecidable (fun (w : List Bool) => w) L)"
+    },
+    {
+      "name": "Arxiv221000383MinimallDeepenBf.inC_polyTime",
+      "statement": "Arxiv221000383MinimallDeepenBf.PolyTimeDecidable Arxiv221000383MinimallDeepenBf.encTriple fun (x : Arxiv221000383MinimallDeepenBf.Triple) => Arxiv221000383MinimallDeepenBf.InC x.graph x.K x.F",
+      "statement_sha256": "dd5b3800abb9be9da7602de82518f8823dc2fb617bfa95bba20ea3008bacb395"
+    },
+    {
+      "name": "Arxiv221000383MinimallDeepenBf.no_polynomial_decision",
+      "statement": "Arxiv221000383MinimallDeepenBf.KatonaVarga → ¬((∃ (C : ℕ) (k : ℕ), Arxiv221000383MinimallDeepenBf.SolvesWithin Arxiv221000383MinimallDeepenBf.encTriple (fun (x : Arxiv221000383MinimallDeepenBf.Triple) => Arxiv221000383MinimallDeepenBf.InC x.graph x.K x.F) (fun (x : Arxiv221000383MinimallDeepenBf.Triple) (y : List Bool) => ∃ (b : Bool), y = [b] ∧ (b = true ↔ Arxiv221000383MinimallDeepenBf.tau (Arxiv221000383MinimallDeepenBf.del x.graph x.F) = Arxiv221000383MinimallDeepenBf.tau x.graph)) fun (x : Arxiv221000383MinimallDeepenBf.Triple) => C * (x.F.card + 1) ^ k * (x.n + 1) ^ k) ∧ ¬∀ (L : List Bool → Prop), Arxiv221000383MinimallDeepenBf.InCoNP (fun (w : List Bool) => w) L → Arxiv221000383MinimallDeepenBf.PolyTimeDecidable (fun (w : List Bool) => w) L)",
+      "statement_sha256": "29e778ca8f0a250937ecb29ad7b25e749c3fc31b6b047c416e58ef709130acc6"
+    },
+    {
+      "name": "Arxiv221000383MinimallDeepenBf.no_polynomial_factor",
+      "statement": "Arxiv221000383MinimallDeepenBf.KatonaVarga → ¬((∃ (C : ℕ) (k : ℕ), Arxiv221000383MinimallDeepenBf.SolvesWithin Arxiv221000383MinimallDeepenBf.encDel (fun (x : Arxiv221000383MinimallDeepenBf.Deletion) => ∃ (K : Finset (Fin x.n)), Arxiv221000383MinimallDeepenBf.InC x.graph K x.F) (fun (x : Arxiv221000383MinimallDeepenBf.Deletion) (y : List Bool) => ∃ (S : Option (Finset (Fin x.n))), Arxiv221000383MinimallDeepenBf.OptimalCut (Arxiv221000383MinimallDeepenBf.del x.graph x.F) S ∧ y = Arxiv221000383MinimallDeepenBf.tauCode (Arxiv221000383MinimallDeepenBf.tau (Arxiv221000383MinimallDeepenBf.del x.graph x.F)) ++ Arxiv221000383MinimallDeepenBf.scCode (Arxiv221000383MinimallDeepenBf.sc (Arxiv221000383MinimallDeepenBf.del x.graph x.F)) ++ Arxiv221000383MinimallDeepenBf.cutCode S) fun (x : Arxiv221000383MinimallDeepenBf.Deletion) => C * (x.F.card + 1) ^ k * (x.n + 1) ^ k) ∧ ¬∀ (L : List Bool → Prop), Arxiv221000383MinimallDeepenBf.InCoNP (fun (w : List Bool) => w) L → Arxiv221000383MinimallDeepenBf.PolyTimeDecidable (fun (w : List Bool) => w) L)",
+      "statement_sha256": "64275e8d32de86226f8f129d02316368cd6a98d5d37c30311cf5592d6a5829df"
+    },
+    {
+      "name": "Arxiv221000383MinimallDeepenBf.preserve_C_coNPComplete",
+      "statement": "Arxiv221000383MinimallDeepenBf.KatonaVarga → Arxiv221000383MinimallDeepenBf.IsCoNPComplete Arxiv221000383MinimallDeepenBf.encTriple fun (x : Arxiv221000383MinimallDeepenBf.Triple) => Arxiv221000383MinimallDeepenBf.InC x.graph x.K x.F ∧ Arxiv221000383MinimallDeepenBf.tau (Arxiv221000383MinimallDeepenBf.del x.graph x.F) = Arxiv221000383MinimallDeepenBf.tau x.graph",
+      "statement_sha256": "eee781180c23cf1a3f3b0543f5ac397485bb68177e56ea9cfb7b254b7dc22679"
+    },
+    {
+      "name": "Arxiv221000383MinimallDeepenBf.preserve_C_coNPComplete_promise",
+      "statement": "Arxiv221000383MinimallDeepenBf.KatonaVarga → Arxiv221000383MinimallDeepenBf.IsCoNPComplete Arxiv221000383MinimallDeepenBf.encC fun (x : Arxiv221000383MinimallDeepenBf.CTriple) => Arxiv221000383MinimallDeepenBf.tau (Arxiv221000383MinimallDeepenBf.del (↑x).graph (↑x).F) = Arxiv221000383MinimallDeepenBf.tau (↑x).graph",
+      "statement_sha256": "c56db840ec30bec44f8064ee60d4922cbcf6a3e98917262e9d811ef0d59c8eba",
+      "statement_typed": "Arxiv221000383MinimallDeepenBf.KatonaVarga → Arxiv221000383MinimallDeepenBf.IsCoNPComplete Arxiv221000383MinimallDeepenBf.encC fun (x : Arxiv221000383MinimallDeepenBf.CTriple) => Arxiv221000383MinimallDeepenBf.tau (Arxiv221000383MinimallDeepenBf.del (↑x : Arxiv221000383MinimallDeepenBf.Triple).graph (↑x : Arxiv221000383MinimallDeepenBf.Triple).F) = Arxiv221000383MinimallDeepenBf.tau (↑x : Arxiv221000383MinimallDeepenBf.Triple).graph"
+    },
+    {
+      "name": "Arxiv221000383MinimallDeepenBf.preserve_coNPComplete",
+      "statement": "Arxiv221000383MinimallDeepenBf.KatonaVarga → Arxiv221000383MinimallDeepenBf.IsCoNPComplete Arxiv221000383MinimallDeepenBf.encDel Arxiv221000383MinimallDeepenBf.Preserve",
+      "statement_sha256": "1fac3e989ea8b3f810dd9009158b779d9371494ea1f5ed54556454ffe884ee68"
+    },
+    {
+      "name": "Arxiv221000383MinimallDeepenBf.preserve_inCoNP",
+      "statement": "Arxiv221000383MinimallDeepenBf.InCoNP Arxiv221000383MinimallDeepenBf.encDel Arxiv221000383MinimallDeepenBf.Preserve",
+      "statement_sha256": "b564487793be5785930dddde5c5190248f7dadf62ea960dec4768327e1773d5b"
+    }
+  ]
+}

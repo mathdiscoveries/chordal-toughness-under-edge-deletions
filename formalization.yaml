@@ -1,0 +1,330 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Toughness of chordal graphs after edge deletions: an FPT algorithm and coNP-hardness of preservation"
+  description: "A cut S of H leaves c(H−S) ≥ 2 components. Over these cuts, toughness is the minimum of |S|/c(H−S) and scattering number the maximum of c(H−S) − |S|. Without cuts the values are +∞ and −∞, respectively. For chordal G on n vertices and F⊆E(G), one Turing machine computes both values for G−F and an optimal toughness cut (if one exists) within C 2^(3|F|)(n+1)^k steps. For G itself, these outputs and all individually toughness-preserving edges take polynomial time. Deciding whether deleting F preserves toughness is in coNP. It is coNP-complete even for split graphs with clique K, independent complement V(G)∖K, F exactly the edges inside K, and toughness one both initially and after deleting any single e∈F. This class is polynomial-time recognizable. Unless P=coNP, no polynomial factor in |F| can replace the exponential. Hardness and this lower bound assume Katona and Varga’s coNP-completeness theorem for 1-toughness on 6-regular bipartite graphs. Lean proves 10 of 10 compared theorems, six under this premise. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/chordal-toughness-under-edge-deletions"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.CO", "cs.DS", "cs.CC", "cs.DM"]
+  msc2020: ["05C40", "05C85", "68Q17", "68Q25"]
+
+sources:
+  - title: "Toughness of chordal graphs after edge deletions: an FPT algorithm and coNP-hardness of preservation"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/chordal-toughness-under-edge-deletions"
+    type: paper
+    location: "Companion page"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "The statement and written proof formalized by this package. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "Strengthening some complexity results on toughness of graphs"
+    authors:
+      - "Gyula Y. Katona"
+      - "Kitti Varga"
+    id: "https://arxiv.org/abs/1910.08752"
+    type: paper
+    location: "Theorem 1.12 (see also Theorem 1.10), published as Theorem 10 in Discussiones Mathematicae Graph Theory 43 (2023), 401–419, doi:10.7151/dmgt.2372"
+    relationship: background
+    author_endorsement: n/a
+    note: "For every fixed integer r >= 6, recognizing 1-tough r-regular bipartite graphs is coNP-complete. With r = 6 this is the hypothesis KatonaVarga."
+  - title: "On minimally tough chordal graphs"
+    authors:
+      - "Clément Dallard"
+      - "Blas Fernández"
+      - "Gyula Y. Katona"
+      - "Martin Milanič"
+      - "Kitti Varga"
+    id: "https://arxiv.org/abs/2210.00383"
+    type: paper
+    location: "Theorem 3.2, conditions 1 and 2"
+    relationship: background
+    author_endorsement: n/a
+    note: "Characterizes when a single edge can be deleted without lowering a known toughness t. It gives no time bound for the optimization and no criterion for deleting several edges together."
+  - title: "Minimal toughness in special graph classes"
+    authors:
+      - "Gyula Y. Katona"
+      - "Kitti Varga"
+    id: "https://arxiv.org/abs/1802.00055"
+    type: paper
+    location: "Theorem 4.2 and Lemma 4.3"
+    relationship: background
+    author_endorsement: n/a
+    note: "Recognizes t-tough split graphs in polynomial time for each fixed positive rational t, and states that the complexity of the toughness of chordal graphs is open."
+  - title: "Linear time determination of the scattering number for strictly chordal graphs"
+    authors:
+      - "Lilian Markenzon"
+      - "Christina F. E. M. Waga"
+    id: "https://arxiv.org/abs/2101.02095"
+    type: paper
+    location: "Theorem 12"
+    relationship: background
+    author_endorsement: n/a
+    note: "The scattering number of a strictly chordal graph in linear time, with no edge deleted."
+  - title: "Linear-time algorithms for scattering number and Hamilton-connectivity of interval graphs"
+    authors:
+      - "Hajo Broersma"
+      - "Jiří Fiala"
+      - "Petr A. Golovach"
+      - "Tomáš Kaiser"
+      - "Daniël Paulusma"
+      - "Andrzej Proskurowski"
+    id: "https://arxiv.org/abs/1301.5953"
+    type: paper
+    location: "Corollary 1"
+    relationship: background
+    author_endorsement: n/a
+    note: "The scattering number and a scattering set of an interval graph in linear time, with no edge deleted."
+  - title: "Minimally tough chordal graphs with toughness at most 1/2"
+    authors:
+      - "Gyula Y. Katona"
+      - "Humara Khan"
+    id: "https://arxiv.org/abs/2209.00376"
+    type: paper
+    location: "Theorem 10"
+    relationship: background
+    author_endorsement: n/a
+    note: "Classifies the minimally t-tough chordal graphs with t <= 1/2. It does not reach the toughness-one instances of part (3)."
+  - title: "Minimal toughness in subclasses of weakly chordal graphs"
+    authors:
+      - "J. Pascal Gollin"
+      - "Martin Milanič"
+      - "Laura Ogrin"
+    id: "https://arxiv.org/abs/2603.05100"
+    type: paper
+    location: "Theorem 1.1"
+    relationship: background
+    author_endorsement: n/a
+    note: "Minimal toughness of P4-free graphs, a condition on every single edge, with no optimization after a joint deletion."
+  - title: "Toughness in Graphs - A Survey"
+    authors:
+      - "Douglas Bauer"
+      - "Hajo Broersma"
+      - "Edward Schmeichel"
+    id: "https://doi.org/10.1007/s00373-006-0649-0"
+    type: paper
+    location: "Page 18, Theorem 82 and the discussion before Theorem 83"
+    relationship: background
+    author_endorsement: n/a
+    note: "The survey credits Woeginger with the use of submodular minimization for computing split graph toughness."
+  - title: "The toughness of split graphs"
+    authors:
+      - "Gerhard J. Woeginger"
+    id: "https://doi.org/10.1016/S0012-365X(98)00156-3"
+    type: paper
+    location: "Abstract"
+    relationship: background
+    author_endorsement: n/a
+    note: "The toughness of a split graph in polynomial time, with no edge deleted."
+  - title: "Recognizing tough graphs is NP-hard"
+    authors:
+      - "Douglas Bauer"
+      - "S. Louis Hakimi"
+      - "Edward Schmeichel"
+    id: "https://doi.org/10.1016/0166-218X(90)90001-S"
+    type: paper
+    location: "Abstract; Discrete Applied Mathematics 28 (1990), 191-195"
+    relationship: background
+    author_endorsement: n/a
+    note: "Recognizing t-tough graphs is NP-hard for every fixed positive rational t, on general inputs."
+  - title: "Maximal closure of a graph and applications to combinatorial problems"
+    authors:
+      - "Jean-Claude Picard"
+    id: "https://doi.org/10.1287/mnsc.22.11.1268"
+    type: paper
+    location: "Abstract; Management Science 22 (1976)"
+    relationship: background
+    author_endorsement: n/a
+    note: "The maximum-weight closure problem used by the algorithm of part (1)."
+  - title: "Incidence matrices and interval graphs"
+    authors:
+      - "D. R. Fulkerson"
+      - "O. A. Gross"
+    id: "https://doi.org/10.2140/pjm.1965.15.835"
+    type: paper
+    location: "Section 7 and Theorem 7.1; Pacific Journal of Mathematics 15 (1965)"
+    relationship: background
+    author_endorsement: n/a
+    note: "Every chordal (rigid circuit) graph has a simplicial vertex, with a citation of Dirac."
+  - title: "On rigid circuit graphs"
+    authors:
+      - "G. A. Dirac"
+    id: "https://doi.org/10.1007/BF02992776"
+    type: paper
+    location: "Abhandlungen aus dem Mathematischen Seminar der Universität Hamburg 25 (1961)"
+    relationship: background
+    author_endorsement: n/a
+    note: "Cited through Fulkerson and Gross, Section 7, for the existence of a simplicial vertex; the original text was not read."
+  - title: "Toughness, hamiltonicity and split graphs"
+    authors:
+      - "Dieter Kratsch"
+      - "Jenő Lehel"
+      - "Haiko Müller"
+    id: "https://doi.org/10.1016/0012-365X(95)00190-8"
+    type: paper
+    location: "End of Section 2 and Theorems 4.2 and 4.3, prose of the unofficial transcription"
+    relationship: background
+    author_endorsement: n/a
+    note: "Recognizing one-toughness on bipartite graphs is coNP-complete. The example completes one side and the split graph test removes clique edges to construct a matching instance. Neither recognition problem takes a prescribed deletion set as input."
+  - title: "A polynomial algorithm for weighted scattering number in interval graphs"
+    authors:
+      - "Fengwei Li"
+      - "Xiaoyan Zhang"
+      - "Hajo Broersma"
+    id: "https://doi.org/10.1016/j.dam.2019.01.004"
+    type: paper
+    location: "Theorem 2.3"
+    relationship: background
+    author_endorsement: n/a
+    note: "An O(n^4) algorithm for the weighted scattering number of interval graphs, with no edge deleted."
+  - title: "Computing and Bounding the Scattering Number of Graphs"
+    authors:
+      - "Vitorino"
+    id: "https://dspacemainprd01.lib.uwaterloo.ca/server/api/core/bitstreams/dd30b741-670e-4b44-b805-8f6552aa2559/content"
+    type: other
+    location: "Theorem 3.11; thesis, University of Waterloo (2026)"
+    relationship: background
+    author_endorsement: n/a
+    note: "The maximum of c(H - S) - |S| over nonempty S in time O(f(tw(H)) n). Chordal graphs have unbounded treewidth."
+  - title: "Vulnerability parameters of split graphs"
+    authors:
+      - "Li"
+      - "Zhang"
+      - "Zhang"
+    id: "https://doi.org/10.1080/00207160701365721"
+    type: paper
+    location: "Abstract"
+    relationship: background
+    author_endorsement: n/a
+    note: "The scattering number of a split graph, with no edge deleted."
+  - title: "Toughness and Hamiltonicity of strictly chordal graphs"
+    authors:
+      - "Lilian Markenzon"
+      - "Christina F. E. M. Waga"
+    id: "https://doi.org/10.1111/itor.12319"
+    type: paper
+    location: "Abstract and the restatement in Theorem 4 of arXiv:2101.02095"
+    relationship: background
+    author_endorsement: n/a
+    note: "The toughness of a strictly chordal graph in linear time, with no edge deleted."
+  - title: "How tough is toughness?"
+    authors:
+      - "Hajo Broersma"
+    id: "https://research.utwente.nl/files/6412568/362-1405-1-PB.pdf"
+    type: other
+    location: "Computational complexity discussion, chordal graphs"
+    relationship: background
+    author_endorsement: n/a
+    note: "Lists the complexity of the toughness of chordal graphs as open."
+  - title: "Fifty-Nine Open Problems from the Left to Solve Catalogue: Proofs of Special Cases, Counterexamples and Certified Computations"
+    authors:
+      - "Ali Uyar"
+    id: "https://doi.org/10.5281/zenodo.24765187"
+    type: paper
+    location: "Section 2, pp. 5–6 (2026)"
+    relationship: background
+    author_endorsement: n/a
+    note: "Uyar reports exact toughness computations by separator dynamic programming and tests single deletions on random clique trees. The account gives no polynomial bound for the solver or parameterized bound for prescribed joint deletions."
+  - title: "Kriesell's conjecture holds when the vertices of degree larger than three lie on one edge"
+    authors:
+      - "Yi Yu"
+    id: "https://doi.org/10.5281/zenodo.24907387"
+    type: paper
+    location: "Lemma 5 and the proof of Theorem 2 (2026)"
+    relationship: background
+    author_endorsement: n/a
+    note: "Yu uses a tight set leaving an edge as a bridge to study degree restrictions in minimally one-tough graphs. The conclusions concern single edges."
+  - title: "An algorithmic approach to a conjecture of Chvátal on toughness and hamiltonicity of graphs"
+    authors:
+      - "Tim Kemp"
+    id: "https://essay.utwente.nl/fileshare/file/82685/Kemp-MA-EEMCS.pdf"
+    type: other
+    location: "Master’s thesis, University of Twente (2020), Sections 4.4–4.5, equation (4.1) and Algorithm 4.2"
+    relationship: background
+    author_endorsement: n/a
+    note: "Kemp enumerates subsets of a smaller graph to estimate toughness in a repeated-copy construction. The enumeration is exponential in the order of the smaller graph."
+
+lean:
+  version: "leanprover/lean4:v4.35.0"
+  mathlib_version: "v4.35.0"
+  target: "Arxiv221000383MinimallDeepenBf"
+  challenge_file: "Challenge.lean"
+  solution_file: "Solution.lean"
+  comparator_config: "comparator.json"
+  verify_file: "Arxiv221000383MinimallDeepenBf/Verify.lean"
+  sanity_file: "Arxiv221000383MinimallDeepenBf/Sanity.lean"
+
+verification:
+  status: "verified"
+  compared_theorems: 10
+  exact_claims: 10
+  total_claims: 10
+  sorry_count: 0
+  native_decide_count: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  human_refereed: false
+  disclosure: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+related_formalizations:
+  - title: "Polynomial-time minimum cuts over all time with one capacity change"
+    id: "arxiv-2302-07657-dynamic-flows-with-time-depende-prove"
+    relationship: adapts
+    note: "The modules Stack, Tree, Feasible, Arith, Residual and Cuts (polynomial-time functions over Mathlib's Turing machines, and minimum cuts) are adapted from the DynamicFlows package by the same author. The identifier is the source package slug."
+  - title: "Pythagorean-pair window graphs have the homomorphism behaviour of their real-line ratio graphs"
+    id: "two-sides-colouring-numbers-deepen-3e97ab7fe63f"
+    relationship: adapts
+    note: "The module Simulate (simulation of Mathlib's Turing machines) is adapted from the TwoSidesColouringNumbersDeepen3 package by the same author. The identifier is the source package slug."
+
+status:
+  scope: "All 10 compared statements. Six of them have the cited hypothesis KatonaVarga. The other 4 have no external hypothesis."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "Lean 4 and Mathlib"
+      tool_setup: "The mechanical checking is done by the Lean 4 kernel: lake build checks every proof, Verify.lean prints the axioms, and comparator.json lists the compared statements for the Comparator."
+      prompting_notes: "The statements and the proofs were written from the source statement and its written proof."
+  spend_usd: "not tracked"
+  notes: "AI systems handled mathematical discovery, proof drafting and Lean 4 formalization. The human author built and operated the automated workflow and oversees release decisions. Challenge.lean contains sorry placeholders for the comparator. Specific AI model names and versions are not included in this archive."
+
+fidelity:
+  divergences: "P, NP, coNP and NP-hardness are defined here from Turing.TM2ComputableInPolyTime, because Mathlib has no complexity classes. Running times are counted in steps of Mathlib's Turing machines with finitely many stacks, not in rational arithmetic operations. A graph is given by its number of vertices in unary and its adjacency matrix, and an edge set by its table of pairs. The coNP-completeness of recognizing 1-tough 6-regular bipartite graphs is a hypothesis with a citation. P = coNP is read as: every language of bit strings in coNP is decidable in polynomial time."
+
+review:
+  status: unchecked
+  reviewers: []
+  notes: "No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "Arxiv221000383MinimallDeepenBf"
+  theorems:
+    - name: "chordal_deletion_algorithm"
+      informal: "There are constants C and k and one Turing machine that, for every chordal graph G on n vertices and every set F of edges of G, computes the toughness of G - F, the scattering number of G - F and a cut S of G - F with |S|/c(G - F - S) equal to the toughness (no cut is returned exactly when the toughness is infinite), within C 2^(3|F|) (n + 1)^k steps."
+    - name: "chordal_polynomial"
+      informal: "There are constants C and k and one Turing machine that, for every chordal graph G on n vertices, computes the toughness of G, a cut S of G with |S|/c(G - S) equal to the toughness (no cut is returned exactly when the toughness is infinite, that is, when G is complete), the scattering number of G and the table of the edges e of G with tau(G - e) = tau(G), within C (n + 1)^k steps."
+    - name: "preserve_inCoNP"
+      informal: "PRESERVE is in coNP: the yes-instances are the pairs (G, F) with G chordal, F a set of edges of G and tau(G - F) = tau(G)."
+    - name: "inC_polyTime"
+      informal: "Membership of a triple (G, K, F) in the class C is decidable in polynomial time. (G, K, F) is in C when K is a clique of G, the vertices outside K are pairwise non-adjacent, F is the set of all edges of G with both ends in K, tau(G) = 1, and tau(G - e) = 1 for every e in F."
+    - name: "preserve_coNPComplete"
+      informal: "If recognizing 1-tough 6-regular bipartite graphs is coNP-complete (the hypothesis KatonaVarga), then PRESERVE is coNP-complete. Its yes-instances are the pairs (G, F) with G chordal, F a set of edges of G and tau(G - F) = tau(G)."
+    - name: "preserve_C_coNPComplete"
+      informal: "If recognizing 1-tough 6-regular bipartite graphs is coNP-complete (the hypothesis KatonaVarga), then it is coNP-complete to decide whether a triple (G, K, F) is in C and has tau(G - F) = tau(G). The class C is described under inC_polyTime."
+    - name: "preserve_C_coNPComplete_promise"
+      informal: "If recognizing 1-tough 6-regular bipartite graphs is coNP-complete (the hypothesis KatonaVarga), then it is coNP-complete to decide tau(G - F) = tau(G) when the instances are exactly the triples (G, K, F) in C. The class C is described under inC_polyTime."
+    - name: "no_polynomial_factor"
+      informal: "If recognizing 1-tough 6-regular bipartite graphs is coNP-complete (the hypothesis KatonaVarga), then the following two do not both hold. (a) For some constants C and k, one Turing machine computes the outputs of part (1) for all pairs (G, F) such that (G, K, F) is in the class C (described under inC_polyTime) for some K, within C (|F| + 1)^k (n + 1)^k steps. (b) Some language of bit strings in coNP is not decidable in polynomial time."
+    - name: "no_polynomial_decision"
+      informal: "If recognizing 1-tough 6-regular bipartite graphs is coNP-complete (the hypothesis KatonaVarga), then the following two do not both hold. (a) For some constants C and k, one Turing machine decides tau(G - F) = tau(G) for all triples (G, K, F) in the class C (described under inC_polyTime), within C (|F| + 1)^k (n + 1)^k steps. (b) Some language of bit strings in coNP is not decidable in polynomial time."
+    - name: "chordal_toughness_deletion"
+      informal: "If recognizing 1-tough 6-regular bipartite graphs is coNP-complete (the hypothesis KatonaVarga), then all the statements above except no_polynomial_decision hold. This is the whole result in one statement. Only the coNP-completeness clauses and the last clause use the hypothesis."

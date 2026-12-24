@@ -1,0 +1,583 @@
+{
+  "schema_version": 2,
+  "discipline": "tcs",
+  "sources_sha256": "96484854fea7426e197ef49de8286c598386259ca251162becec1cba76831073",
+  "scope": {
+    "axiom_reports": 1094,
+    "specification_definitions": 35,
+    "compared_theorems": 10,
+    "supporting": 1049,
+    "note": "Verify.lean has 1,094 distinct standalone axiom queries, including 35 named specification definitions and structures, ten compared theorems and 1,049 supporting declarations. Generated helpers may lack separate queries. The local 51 definition comparisons give no additional submitted theorem credit."
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim_id": "C1",
+      "informal_statement": "(1) There is an algorithm that, given a chordal graph G on n vertices and an edge set F of G, computes tau(G - F) and sc(G - F), and, when tau(G - F) is finite, a cut S of G - F with |S|/c(G - F - S) = tau(G - F), in time 2^{3|F|} n^{O(1)}. (2) Consequently, for every chordal graph G the following are computable in time polynomial in n: tau(G); when tau(G) is finite (that is, when G is not complete), a cut S of G with |S|/c(G - S) = tau(G); sc(G); and the set of all edges e of G with tau(G - e) = tau(G). (3) PRESERVE is in coNP. It is coNP-complete even when restricted to the instance class C of triples (G, K, F) in which V(G) is the disjoint union of a clique K and an independent set, F is the set of all edges of G with both ends in K, tau(G) = 1, and tau(G - e) = 1 for every e in F. Membership in C is decidable in polynomial time. In particular, unless P = coNP, the factor exponential in |F| in (1) cannot be replaced by a polynomial, even on instances in which every single edge of F can be deleted without changing the toughness.",
+      "lean_theorem": "Arxiv221000383MinimallDeepenBf.chordal_toughness_deletion",
+      "lean_statement_sha256": "ecf222f11e6b186452bae19cf7489a06c775260cf0dc992a0df7bac24bd6feba",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "inapplicable",
+      "justification": "Eight conjuncts bundle the two machines, membership, general hardness with membership, recognition, both restricted completeness results and the full-output implication. The quoted map discloses KatonaVarga. The bit-only implication is separate."
+    },
+    {
+      "id": "C2",
+      "claim_id": "C2",
+      "informal_statement": "There is an algorithm that, given a chordal graph G on n vertices and an edge set F of G, computes tau(G - F) and sc(G - F), and, when tau(G - F) is finite, a cut S of G - F with |S|/c(G - F - S) = tau(G - F), in time 2^{3|F|} n^{O(1)}.",
+      "lean_theorem": "Arxiv221000383MinimallDeepenBf.chordal_deletion_algorithm",
+      "lean_statement_sha256": "0a57226e20fa5d46457104031fe92a92df67410b995e8897bc72f4346ac2eef6",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "inapplicable",
+      "justification": "One machine works for all chordal inputs with genuine edges. It returns toughness, scattering number and an attaining cut, with none exactly at infinity. The runtime is C times 2^(3|F|) times (n+1)^k."
+    },
+    {
+      "id": "C3",
+      "claim_id": "C3",
+      "informal_statement": "There are constants C and k and one Turing machine that, for every chordal graph G on n vertices, computes the toughness of G, a cut S of G with |S|/c(G - S) equal to the toughness (no cut is returned exactly when the toughness is infinite, that is, when G is complete), the scattering number of G and the table of the edges e of G with tau(G - e) = tau(G), within C (n + 1)^k steps.",
+      "lean_theorem": "Arxiv221000383MinimallDeepenBf.chordal_polynomial",
+      "lean_statement_sha256": "3f454975a9cc1381e2652d5949c0c2bad5f90296193a2f05cb37fd011a6c18f2",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "inapplicable",
+      "justification": "The polynomial machine returns toughness, the optional cut, scattering number and every adjacency bit satisfying singleton preservation. The edge guard excludes loops and nonedges. tau_eq_top_iff identifies complete graphs."
+    },
+    {
+      "id": "C4",
+      "claim_id": "C4",
+      "informal_statement": "PRESERVE is in coNP.",
+      "lean_theorem": "Arxiv221000383MinimallDeepenBf.preserve_inCoNP",
+      "lean_statement_sha256": "b564487793be5785930dddde5c5190248f7dadf62ea960dec4768327e1773d5b",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "inapplicable",
+      "justification": "The complement verifier handles invalid pairs and otherwise asks for a cut of strictly lower ratio after deletion. Its certificate length is polynomial in the pair encoding."
+    },
+    {
+      "id": "C5",
+      "claim_id": "C5",
+      "informal_statement": "Membership in C is decidable in polynomial time.",
+      "lean_theorem": "Arxiv221000383MinimallDeepenBf.inC_polyTime",
+      "lean_statement_sha256": "dd5b3800abb9be9da7602de82518f8823dc2fb617bfa95bba20ea3008bacb395",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "inapplicable",
+      "justification": "The decider tests all five fields of InC on every triple, including both toughness conditions, without assuming a valid partition."
+    },
+    {
+      "id": "C6a",
+      "claim_id": "C6a",
+      "informal_statement": "The first theorem is PRESERVE itself, the second and third are the two readings of the restriction to\n`C` described above. All three have the cited hypothesis.",
+      "lean_theorem": "Arxiv221000383MinimallDeepenBf.preserve_coNPComplete",
+      "lean_statement_sha256": "1fac3e989ea8b3f810dd9009158b779d9371494ea1f5ed54556454ffe884ee68",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "inapplicable",
+      "justification": "The unrestricted completeness clause combines preserve_inCoNP_of and preserve_npHard under KatonaVarga. Its predicate is Preserve on the whole Deletion type."
+    },
+    {
+      "id": "C6b",
+      "claim_id": "C6b",
+      "informal_statement": "It is coNP-complete even when restricted to the instance class C of triples (G, K, F) in which V(G) is the disjoint union of a clique K and an independent set, F is the set of all edges of G with both ends in K, tau(G) = 1, and tau(G - e) = 1 for every e in F.",
+      "lean_theorem": "Arxiv221000383MinimallDeepenBf.preserve_C_coNPComplete",
+      "lean_statement_sha256": "eee781180c23cf1a3f3b0543f5ac397485bb68177e56ea9cfb7b254b7dc22679",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "inapplicable",
+      "justification": "The language on all triples conjoins InC with preservation, so every triple outside C is negative. Membership and hardness under KatonaVarga use the triple encoding."
+    },
+    {
+      "id": "C6c",
+      "claim_id": "C6c",
+      "informal_statement": "`preserve_C_coNPComplete_promise` takes the problem whose instances\n  are the triples in `C` only (the subtype `CTriple`), with the same bit strings, so a reduction must\n  produce triples in `C` and the verifier for coNP is asked about such triples only.",
+      "lean_theorem": "Arxiv221000383MinimallDeepenBf.preserve_C_coNPComplete_promise",
+      "lean_statement_sha256": "c56db840ec30bec44f8064ee60d4922cbcf6a3e98917262e9d811ef0d59c8eba",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "inapplicable",
+      "justification": "The third theorem takes CTriple. Its many-one reduction produces a member of C for every input under KatonaVarga. Only the triple bits are supplied."
+    },
+    {
+      "id": "C7a",
+      "claim_id": "C7a",
+      "informal_statement": "In particular, unless P = coNP, the factor exponential in |F| in (1) cannot be replaced by a polynomial, even on instances in which every single edge of F can be deleted without changing the toughness.",
+      "lean_theorem": "Arxiv221000383MinimallDeepenBf.no_polynomial_factor",
+      "lean_statement_sha256": "64275e8d32de86226f8f129d02316368cd6a98d5d37c30311cf5592d6a5829df",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "inapplicable",
+      "justification": "Under KatonaVarga a polynomial full-output procedure on pairs admitting a witness K forces every coNP bit language into P. All these pairs have singleton preservation. A common exponent dominates both polynomial factors."
+    },
+    {
+      "id": "C7b",
+      "claim_id": "C7b",
+      "informal_statement": "The machine of the second takes the\ntriples `(G, K, F)` in `C`, and gives only the answer bit of PRESERVE, so it is the stronger statement.",
+      "lean_theorem": "Arxiv221000383MinimallDeepenBf.no_polynomial_decision",
+      "lean_statement_sha256": "29e778ca8f0a250937ecb29ad7b25e749c3fc31b6b047c416e58ef709130acc6",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "inapplicable",
+      "justification": "Under KatonaVarga even a one-bit test with K supplied, required only on C, would put every coNP bit language in P. This is the separate strengthening described in C7."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "Arxiv221000383MinimallDeepenBf.KatonaVarga",
+      "kind": "junk_value_api",
+      "justification": "The degree test enters through RegBip. Every neighbourhood is a subset of Fin n, so its ncard is finite. The citation remains a hypothesis."
+    },
+    {
+      "declaration": "Arxiv221000383MinimallDeepenBf.OptimalCut",
+      "kind": "division_operator",
+      "justification": "The some case requires IsCut, hence at least two components. Both counts are cast to rationals before division."
+    },
+    {
+      "declaration": "Arxiv221000383MinimallDeepenBf.RegBip",
+      "kind": "junk_value_api",
+      "justification": "Every neighbour set lies in Fin n. For zero vertices the degree condition is vacuous, and red_spec sends that input to the positive example."
+    },
+    {
+      "declaration": "Arxiv221000383MinimallDeepenBf.SolvesWithin",
+      "kind": "junk_value_api",
+      "justification": "The alphabet maps are equivalences. Their inverse functions are defined on every bit, as used by polyTime_of_solvesWithin."
+    },
+    {
+      "declaration": "Arxiv221000383MinimallDeepenBf.comps",
+      "kind": "junk_value_api",
+      "justification": "Connected components form a quotient of a finite induced vertex type. Nat.card returns zero for no survivors, exactly as required."
+    },
+    {
+      "declaration": "Arxiv221000383MinimallDeepenBf.encRegBip",
+      "kind": "junk_value_api",
+      "justification": "The cardinality is confined to the finite degree predicate in the domain. The encoder projects the graph without inserting any extra information."
+    },
+    {
+      "declaration": "Arxiv221000383MinimallDeepenBf.sc",
+      "kind": "junk_value_api",
+      "justification": "Finset.sup in WithBot gives minus infinity on an empty family of cuts and the maximum otherwise."
+    },
+    {
+      "declaration": "Arxiv221000383MinimallDeepenBf.sc",
+      "kind": "nat_truncating_sub",
+      "justification": "Both components and set size are cast to integers before subtraction, preserving negative values."
+    },
+    {
+      "declaration": "Arxiv221000383MinimallDeepenBf.tau",
+      "kind": "division_operator",
+      "justification": "Only sets passing IsCut contribute. Their denominator is at least two and division takes place in the rationals."
+    },
+    {
+      "declaration": "Arxiv221000383MinimallDeepenBf.tau",
+      "kind": "junk_value_api",
+      "justification": "Finset.inf in WithTop gives infinity on an empty family of cuts. tau_eq_top_iff identifies precisely the complete graphs."
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "Arxiv221000383MinimallDeepenBf.cutCode",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. See the definition of cutCode in Challenge.lean.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "A presence bit distinguishes the empty cut from absence. A present set uses exactly n mask bits."
+    },
+    {
+      "decl": "Arxiv221000383MinimallDeepenBf.marks",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. See the definition of marks in Challenge.lean.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "One bit for every vertex in order specifies the full predicate."
+    },
+    {
+      "decl": "Arxiv221000383MinimallDeepenBf.sc",
+      "discipline": "tcs",
+      "canonical_reference": "Broersma, Fiala, Golovach, Kaiser, Paulusma and Proskurowski, Linear-time algorithms for scattering number and Hamilton-connectivity of interval graphs, arXiv:1301.5953. See the definition of sc in Challenge.lean.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The maximum uses signed component count minus set size over the same cuts. The empty maximum is minus infinity here."
+    },
+    {
+      "decl": "Arxiv221000383MinimallDeepenBf.comps",
+      "discipline": "tcs",
+      "canonical_reference": "Reinhard Diestel, Graph Theory, Springer, Chapter 1. See the definition of comps in Challenge.lean.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Counts components on precisely the vertices outside S, including zero components for empty survivors."
+    },
+    {
+      "decl": "Arxiv221000383MinimallDeepenBf.IsCut",
+      "discipline": "tcs",
+      "canonical_reference": "Václav Chvátal, Tough graphs and Hamiltonian circuits, Discrete Mathematics 5 (1973), 215–228. See the definition of IsCut in Challenge.lean.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The component threshold is two. The empty set is allowed on an already disconnected graph."
+    },
+    {
+      "decl": "Arxiv221000383MinimallDeepenBf.scCode",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. See the definition of scCode in Challenge.lean.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The minus-infinity tag is distinct from every signed integer code."
+    },
+    {
+      "decl": "Arxiv221000383MinimallDeepenBf.intCode",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. See the definition of intCode in Challenge.lean.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "A negativity bit precedes the natural magnitude."
+    },
+    {
+      "decl": "Arxiv221000383MinimallDeepenBf.natCode",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. See the definition of natCode in Challenge.lean.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Unary digit length and a delimiter precede the binary digits. Zero has no payload digits."
+    },
+    {
+      "decl": "Arxiv221000383MinimallDeepenBf.tau",
+      "discipline": "tcs",
+      "canonical_reference": "Václav Chvátal, Tough graphs and Hamiltonian circuits, Discrete Mathematics 5 (1973), 215–228. See the definition of tau in Challenge.lean.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The minimum uses exact rational ratios on cuts, with infinity when no cut exists."
+    },
+    {
+      "decl": "Arxiv221000383MinimallDeepenBf.tauCode",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. See the definition of tauCode in Challenge.lean.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The infinity tag is distinct from every finite rational code."
+    },
+    {
+      "decl": "Arxiv221000383MinimallDeepenBf.ratCode",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. See the definition of ratCode in Challenge.lean.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The sign, absolute numerator and positive denominator specify the rational exactly."
+    },
+    {
+      "decl": "Arxiv221000383MinimallDeepenBf.del",
+      "discipline": "tcs",
+      "canonical_reference": "Reinhard Diestel, Graph Theory, Springer, Chapter 1. See the definition of del in Challenge.lean.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Deletion keeps every vertex and removes just the specified edges."
+    },
+    {
+      "decl": "Arxiv221000383MinimallDeepenBf.OptimalCut",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. See the definition of OptimalCut in Challenge.lean.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The optional witness records either infinite toughness or a cut attaining the minimum. Ties are free."
+    },
+    {
+      "decl": "Arxiv221000383MinimallDeepenBf.Deletion",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. See the definition of Deletion in Challenge.lean.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The record permits arbitrary unordered pairs. The algorithm premise and the language predicate enforce validity where needed."
+    },
+    {
+      "decl": "Arxiv221000383MinimallDeepenBf.Chordal",
+      "discipline": "tcs",
+      "canonical_reference": "G. A. Dirac, On rigid circuit graphs, Abhandlungen aus dem Mathematischen Seminar der Universität Hamburg 25 (1961), 71–76. See the definition of Chordal in Challenge.lean.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Graph embeddings preserve and reflect adjacency, excluding every induced cycle of length at least four."
+    },
+    {
+      "decl": "Arxiv221000383MinimallDeepenBf.encDel",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. See the definition of encDel in Challenge.lean.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The pair table follows the graph word. No auxiliary cut is supplied."
+    },
+    {
+      "decl": "Arxiv221000383MinimallDeepenBf.rows",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. See the definition of rows in Challenge.lean.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The row-major matrix includes the diagonal and both orientations."
+    },
+    {
+      "decl": "Arxiv221000383MinimallDeepenBf.FinGraph",
+      "discipline": "tcs",
+      "canonical_reference": "Reinhard Diestel, Graph Theory, Springer, Chapter 1. See the definition of FinGraph in Challenge.lean.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The size and simple graph on Fin n represent arbitrary finite simple graphs up to labelling, including the empty graph."
+    },
+    {
+      "decl": "Arxiv221000383MinimallDeepenBf.encGraph",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. See the definition of encGraph in Challenge.lean.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "A terminated unary vertex count precedes the full adjacency matrix, an allowed input format."
+    },
+    {
+      "decl": "Arxiv221000383MinimallDeepenBf.SolvesWithin",
+      "discipline": "tcs",
+      "canonical_reference": "Sanjeev Arora and Boaz Barak, Computational Complexity: A Modern Approach, Cambridge University Press, Chapters 1–2. See the definition of SolvesWithin in Challenge.lean.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The local relation uses Mathlib finite-stack TM2 steps. One machine must halt within the bound with a valid output on every promised input."
+    },
+    {
+      "decl": "Arxiv221000383MinimallDeepenBf.Preserve",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. See the definition of Preserve in Challenge.lean.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Chordality, edge validity and equality of toughness before and after simultaneous deletion define the language on typed pairs."
+    },
+    {
+      "decl": "Arxiv221000383MinimallDeepenBf.InCoNP",
+      "discipline": "tcs",
+      "canonical_reference": "Sanjeev Arora and Boaz Barak, Computational Complexity: A Modern Approach, Cambridge University Press, Chapters 1–2. See the definition of InCoNP in Challenge.lean.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Negating the predicate keeps the same instance type and encoding."
+    },
+    {
+      "decl": "Arxiv221000383MinimallDeepenBf.InNP",
+      "discipline": "tcs",
+      "canonical_reference": "Sanjeev Arora and Boaz Barak, Computational Complexity: A Modern Approach, Cambridge University Press, Chapters 1–2. See the definition of InNP in Challenge.lean.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Certificate length is polynomial in instance word length. Verification is polynomial in the paired length."
+    },
+    {
+      "decl": "Arxiv221000383MinimallDeepenBf.pairCode",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. See the definition of pairCode in Challenge.lean.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Escaping each input bit and terminating the input field makes the arbitrary certificate suffix recoverable."
+    },
+    {
+      "decl": "Arxiv221000383MinimallDeepenBf.Triple",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. See the definition of Triple in Challenge.lean.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The fields are the graph, its size, a vertex set and a pair set. Class membership is a separate test."
+    },
+    {
+      "decl": "Arxiv221000383MinimallDeepenBf.InC",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. See the definition of InC in Challenge.lean.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The split partition, exact clique edge set, toughness one and every singleton equality are all required."
+    },
+    {
+      "decl": "Arxiv221000383MinimallDeepenBf.encTriple",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. See the definition of encTriple in Challenge.lean.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The K mask separates the graph word and the full pair table."
+    },
+    {
+      "decl": "Arxiv221000383MinimallDeepenBf.PolyTimeDecidable",
+      "discipline": "tcs",
+      "canonical_reference": "Sanjeev Arora and Boaz Barak, Computational Complexity: A Modern Approach, Cambridge University Press, Chapters 1–2. See the definition of PolyTimeDecidable in Challenge.lean.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "A polynomial-time Boolean function on the encoding agrees with the predicate for every typed instance."
+    },
+    {
+      "decl": "Arxiv221000383MinimallDeepenBf.IsCoNPComplete",
+      "discipline": "tcs",
+      "canonical_reference": "Sanjeev Arora and Boaz Barak, Computational Complexity: A Modern Approach, Cambridge University Press, Chapters 1–2. See the definition of IsCoNPComplete in Challenge.lean.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Membership in coNP and NP-hardness of the complement express completeness under polynomial many-one reductions."
+    },
+    {
+      "decl": "Arxiv221000383MinimallDeepenBf.NPHard",
+      "discipline": "tcs",
+      "canonical_reference": "Sanjeev Arora and Boaz Barak, Computational Complexity: A Modern Approach, Cambridge University Press, Chapters 1–2. See the definition of NPHard in Challenge.lean.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Every NP bit language has a polynomial-time many-one map into the indicated type preserving both answers."
+    },
+    {
+      "decl": "Arxiv221000383MinimallDeepenBf.KatonaVarga",
+      "discipline": "tcs",
+      "canonical_reference": "Katona and Varga, Strengthening some complexity results on toughness of graphs, arXiv:1910.08752, Theorems 1.10 and 1.12. See the definition of KatonaVarga in Challenge.lean.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The cited degree-six case asks for toughness at least one on the specified bipartite inputs. It is an explicit external premise."
+    },
+    {
+      "decl": "Arxiv221000383MinimallDeepenBf.encRegBip",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. See the definition of encRegBip in Challenge.lean.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The ordinary graph word supplies neither a colouring nor regularity evidence."
+    },
+    {
+      "decl": "Arxiv221000383MinimallDeepenBf.RegBip",
+      "discipline": "tcs",
+      "canonical_reference": "Katona and Varga, Strengthening some complexity results on toughness of graphs, arXiv:1910.08752, Theorems 1.10 and 1.12. See the definition of RegBip in Challenge.lean.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Degree is exactly six at every vertex and a two-colouring exists. Connectivity is unrestricted and the empty graph qualifies."
+    },
+    {
+      "decl": "Arxiv221000383MinimallDeepenBf.encC",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. See the definition of encC in Challenge.lean.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The underlying triple word contains no proof of membership."
+    },
+    {
+      "decl": "Arxiv221000383MinimallDeepenBf.CTriple",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. See the definition of CTriple in Challenge.lean.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The subtype expresses the promise version. Only membership in C is required."
+    }
+  ],
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "external_hypotheses": [
+    {
+      "name": "Arxiv221000383MinimallDeepenBf.KatonaVarga",
+      "class": "external_literature_not_in_mathlib",
+      "citation": "G. Y. Katona and K. Varga, Strengthening some complexity results on toughness of graphs, arXiv:1910.08752, Theorems 1.10 and 1.12 (recognizing 1-tough r-regular bipartite graphs is coNP-complete for every r >= 6)"
+    }
+  ],
+  "open_problems": []
+}
