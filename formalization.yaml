@@ -253,12 +253,12 @@ sources:
 lean:
   version: "leanprover/lean4:v4.35.0"
   mathlib_version: "v4.35.0"
-  target: "Arxiv221000383MinimallDeepenBf"
+  target: "ChordalToughnessUnderEdgeDeletions"
   challenge_file: "Challenge.lean"
   solution_file: "Solution.lean"
   comparator_config: "comparator.json"
-  verify_file: "Arxiv221000383MinimallDeepenBf/Verify.lean"
-  sanity_file: "Arxiv221000383MinimallDeepenBf/Sanity.lean"
+  verify_file: "ChordalToughnessUnderEdgeDeletions/Verify.lean"
+  sanity_file: "ChordalToughnessUnderEdgeDeletions/Sanity.lean"
 
 verification:
   status: "verified"
@@ -273,13 +273,13 @@ verification:
 
 related_formalizations:
   - title: "Polynomial-time minimum cuts over all time with one capacity change"
-    id: "arxiv-2302-07657-dynamic-flows-with-time-depende-prove"
+    id: "https://mathdiscoveries.org/results/one-capacity-change-on-the-whole-time-axis"
     relationship: adapts
-    note: "The modules Stack, Tree, Feasible, Arith, Residual and Cuts (polynomial-time functions over Mathlib's Turing machines, and minimum cuts) are adapted from the DynamicFlows package by the same author. The identifier is the source package slug."
+    note: "The modules Stack, Tree, Feasible, Arith, Residual and Cuts (polynomial-time functions over Mathlib's Turing machines, and minimum cuts) are adapted from the DynamicFlows package by the same author."
   - title: "Pythagorean-pair window graphs have the homomorphism behaviour of their real-line ratio graphs"
-    id: "two-sides-colouring-numbers-deepen-3e97ab7fe63f"
+    id: "Pythagorean-pair window graphs have the homomorphism behaviour of their real-line ratio graphs (not published)"
     relationship: adapts
-    note: "The module Simulate (simulation of Mathlib's Turing machines) is adapted from the TwoSidesColouringNumbersDeepen3 package by the same author. The identifier is the source package slug."
+    note: "The module Simulate (simulation of Mathlib's Turing machines) is adapted from the TwoSidesColouringNumbersDeepen3 package by the same author."
 
 status:
   scope: "All 10 compared statements. Six of them have the cited hypothesis KatonaVarga. The other 4 have no external hypothesis."
@@ -306,7 +306,7 @@ review:
   notes: "No human mathematician has yet refereed the proof."
 
 alignment:
-  namespace: "Arxiv221000383MinimallDeepenBf"
+  namespace: "ChordalToughnessUnderEdgeDeletions"
   theorems:
     - name: "chordal_deletion_algorithm"
       informal: "There are constants C and k and one Turing machine that, for every chordal graph G on n vertices and every set F of edges of G, computes the toughness of G - F, the scattering number of G - F and a cut S of G - F with |S|/c(G - F - S) equal to the toughness (no cut is returned exactly when the toughness is infinite), within C 2^(3|F|) (n + 1)^k steps."

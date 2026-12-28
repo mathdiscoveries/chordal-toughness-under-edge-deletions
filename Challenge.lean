@@ -25,7 +25,7 @@ of graphs on `Fin n`, chordal graphs, edge deletion, the instance class `C`, bit
 instances and answers, running times of Turing machines, NP, coNP and the cited theorem of Katona
 and Varga. -/
 @[expose] public section
-namespace Arxiv221000383MinimallDeepenBf
+namespace ChordalToughnessUnderEdgeDeletions
 
 /-! ## Toughness
 
@@ -356,5 +356,5 @@ theorem chordal_toughness_deletion (h : KatonaVarga) :
         InCoNP (fun w => w) L → PolyTimeDecidable (fun w => w) L) := by
   sorry
 
-end Arxiv221000383MinimallDeepenBf
+end ChordalToughnessUnderEdgeDeletions
 end

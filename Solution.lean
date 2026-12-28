@@ -5,4 +5,4 @@ Authors: Tyler B. Hughes
 -/
 module
 
-public import Arxiv221000383MinimallDeepenBf
+public import ChordalToughnessUnderEdgeDeletions

@@ -111,7 +111,7 @@
    "configFile": "lakefile.toml"
   }
  ],
- "name": "Arxiv221000383MinimallDeepenBf",
+ "name": "ChordalToughnessUnderEdgeDeletions",
  "lakeDir": ".lake",
  "fixedToolchain": false
 }

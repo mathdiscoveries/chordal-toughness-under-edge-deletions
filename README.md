@@ -48,7 +48,7 @@ no external hypothesis.
 
 - `Challenge.lean`, `Solution.lean`, `comparator.json`: statements, proofs and configuration for the
   comparator.
-- `Arxiv221000383MinimallDeepenBf/Defs.lean`: the definitions, the same as in `Challenge.lean`.
+- `ChordalToughnessUnderEdgeDeletions/Defs.lean`: the definitions, the same as in `Challenge.lean`.
 - `Results.lean`: the 10 compared theorems.
 - `Main.lean`: edge deletion, components, toughness, scattering number, machines, NP and coNP.
 - `Shared.lean`: the scaled objective, elimination orders, closure problems, bonuses and branches.
@@ -108,8 +108,8 @@ Varga.
 
 ```sh
 lake exe cache get
-lake build Arxiv221000383MinimallDeepenBf Solution
-lake env lean Arxiv221000383MinimallDeepenBf/Verify.lean
+lake build ChordalToughnessUnderEdgeDeletions Solution
+lake env lean ChordalToughnessUnderEdgeDeletions/Verify.lean
 ```
 
 Companion page: https://mathdiscoveries.org/results/chordal-toughness-under-edge-deletions

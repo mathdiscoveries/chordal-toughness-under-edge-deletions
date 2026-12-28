@@ -1,4 +1,4 @@
-# Formalization Status (`Arxiv221000383MinimallDeepenBf`)
+# Formalization Status (`ChordalToughnessUnderEdgeDeletions`)
 
 **Remaining barriers: 1, a cited theorem. It is a hypothesis of 6 of the 10 compared theorems. The
 other 4 have no external hypothesis.**

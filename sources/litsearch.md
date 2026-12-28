@@ -3,7 +3,7 @@
 > This package omits the external script described here.
 
 Claim: Toughness of chordal graphs after edge deletions: an FPT algorithm and coNP-hardness of preservation
-Pod: arxiv-2210-00383-on-minimall-deepen-bf24e76c1a14; role: novelty.
+Role: novelty.
 Written with the external script (the literature-search skill).
 
 ## Budget
@@ -16,11 +16,11 @@ Written with the external script (the literature-search skill).
 | 2026-12-23T13:08:59Z | hexagon |  |  | chordal graphs toughness scattering number | 0 | 0 | records/20261223T130859Z-hexagon-chordal-graphs-toughness-scattering-numb.json |
 | 2026-12-23T13:09:01Z | datacite |  |  | Katona AND (conjecture OR toughness) | 102 | 10 | records/20261223T130901Z-datacite-katona-and-conjecture-or-toughness.json |
 | 2026-12-23T13:09:18Z | oeis |  |  | chordal graphs | 10+ | 10 | records/20261223T130918Z-oeis-chordal-graphs.json |
-| 2026-12-23T13:09:20Z | scholar | arxiv-2210-00383-on-minimall-deepen-bf24e76c1a14 | novelty | vertex interdiction fragmentation components chordal graphs |  | 8 | records/20261223T130920Z-scholar-vertex-interdiction-fragmentation-compon.json |
-| 2026-12-23T13:09:23Z | core | arxiv-2210-00383-on-minimall-deepen-bf24e76c1a14 | novelty | reduced homology induced subcomplexes clique complexes chordal graphs | 10520419 | 10 | records/20261223T130923Z-core-reduced-homology-induced-subcomplexes-cl.json |
+| 2026-12-23T13:09:20Z | scholar |  | novelty | vertex interdiction fragmentation components chordal graphs |  | 8 | records/20261223T130920Z-scholar-vertex-interdiction-fragmentation-compon.json |
+| 2026-12-23T13:09:23Z | core |  | novelty | reduced homology induced subcomplexes clique complexes chordal graphs | 10520419 | 10 | records/20261223T130923Z-core-reduced-homology-induced-subcomplexes-cl.json |
 | 2026-12-23T13:10:36Z | arxiv |  |  | ti:"interval graphs" AND all:"scattering number" | 3 | 3 | records/20261223T131036Z-arxiv-ti-interval-graphs-and-all-scattering-nu.json |
 | 2026-12-23T13:10:44Z | arxiv |  |  | ti:"strictly chordal graphs" AND all:"scattering number" | 1 | 1 | records/20261223T131044Z-arxiv-ti-strictly-chordal-graphs-and-all-scatt.json |
-| 2026-12-23T13:10:56Z | scholar | arxiv-2210-00383-on-minimall-deepen-bf24e76c1a14 | novelty | Dirac On rigid circuit graphs |  | 1 | records/20261223T131056Z-scholar-dirac-on-rigid-circuit-graphs.json |
+| 2026-12-23T13:10:56Z | scholar |  | novelty | Dirac On rigid circuit graphs |  | 1 | records/20261223T131056Z-scholar-dirac-on-rigid-circuit-graphs.json |
 | 2026-12-23T13:15:44Z | datacite |  |  | On rigid circuit graphs | 55 | 10 | records/20261223T131544Z-datacite-on-rigid-circuit-graphs.json |
 
 ## Candidates
