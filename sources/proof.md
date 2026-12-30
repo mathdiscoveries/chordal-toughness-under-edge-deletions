@@ -8,9 +8,12 @@ For `t ≥ 0` and a graph `H` define
 
     M_H(t) = max { t·c(H − S) − |S| : S a cut of H },   (max ∅ = −∞).
 
-**Observation 0.** `M_H` is nondecreasing in `t`. If `H` has a cut, then
+**Observation 0.** Let `H` be a graph with `|V(H)| ≤ n`; this holds for
+`H = G − F`, the only graph to which the observation is applied. `M_H` is
+nondecreasing in `t`. If `H` has a cut, then
 `M_H(t) ≥ 0` iff `τ(H) ≤ t`, and `sc(H) = M_H(1)`. Every cut `S` has
-`1 ≤ |S| + c(H − S)`, `|S| ≤ n`, and `2 ≤ c(H − S) ≤ n`, so
+`1 ≤ |S| + c(H − S)`, `|S| ≤ |V(H)| ≤ n`, and
+`2 ≤ c(H − S) ≤ |V(H)| ≤ n`, so
 `τ(H) ∈ Q_n = {a/b : 0 ≤ a ≤ n, 1 ≤ b ≤ n}`, a set of at most `(n+1)n`
 values. So `τ(H) = min{t ∈ Q_n : M_H(t) ≥ 0}`, which a binary search over
 sorted `Q_n` finds with `O(log n)` evaluations of `M_H`. If `M_H(n) = −∞`,
@@ -159,8 +162,10 @@ So `Opt(P, N) = b_ρ + H_ρ(∅)`. Each quantity `H_j(S_j)`, `H_ρ(∅)` and
   `w` also forced out.
 
 This is the *selection* (maximum-weight closure) problem of Picard (1976).
-After scaling by `q`, it is solved exactly as `Σ β_k` minus a minimum
-s–t cut in the following network:
+After scaling by `q`, its maximum is exactly `Σ qβ_k` minus the capacity of
+a minimum s–t cut in the following network. Here `R_k` and `U` are written
+without their vertices in `P'`, whose scaled constant `−q|P'|` is added
+afterwards:
 
 - arcs `s → k` with capacity `qβ_k`;
 - arcs `k → v` with capacity `∞` for `v ∈ R_k`;
@@ -168,8 +173,11 @@ s–t cut in the following network:
 
 A finite cut picks a set of rewards `K'` and must then pay `q` for every
 vertex of `⋃_{k ∈ K'} R_k`. Its value is `Σ_{k ∉ K'} qβ_k + q|U|`. So the
-minimum cut equals `Σ qβ_k − max_U (…)`, and that maximum needs
-`β_k ≥ 0`, which is where `b_k ≥ 0` is used.
+minimum cut equals `Σ qβ_k − q·max_U (Σ β_k [R_k ⊆ U] − |U|)`, and that
+maximum needs `β_k ≥ 0`, which is where `b_k ≥ 0` is used. Dividing
+`Σ qβ_k` minus the minimum cut by `q` gives the unscaled maximum. For
+example, one reward `β = 3/2` with `R = {v}` and `q = 2` has minimum cut
+`min(3, 2) = 2`, scaled maximum `3 − 2 = 1` and unscaled maximum `1/2`.
 
 For each `j` we solve `1 + |E_j \ P|` such problems. Since
 `Σ_j |E_j| = n`, one evaluation of `Opt(P, N)` takes `O(n)` min-cut
@@ -241,9 +249,15 @@ where `τ ∩ D ∈ GF(2)^D` is the indicator vector of the edges of `τ` that
 lie in `D`.
 
 *Proof.* `c(H − D) − c(H)` equals the dimension of the space of edge cuts
-of `H` supported in `D`. Such a cut is the edge boundary of a union of
-components of `H − D`; modulo the components of `H`, these unions are
-independent.
+of `H` supported in `D`. To see this, let `∂ : GF(2)^{V(H)} → GF(2)^{E(H)}`
+be the linear map `(∂z)_{uv} = z_u + z_v`. The edge cuts of `H` are the
+vectors `∂z`. The cut `∂z` is supported in `D` iff `z_u = z_v` for every
+edge `uv` of `H − D`, that is, iff `z` is constant on each component of
+`H − D`. These `z` form a space `Z` of dimension `c(H − D)`. The kernel of
+`∂` consists exactly of the vectors constant on each component of `H`. It
+has dimension `c(H)` and lies in `Z`, because every component of `H` is a
+union of components of `H − D`. By rank–nullity, `∂(Z)`, the space of edge
+cuts supported in `D`, has dimension `c(H − D) − c(H)`.
 
 The cut space is the orthogonal complement of the cycle space. So this
 dimension is `|D| − dim π_D(cycle space)`, where `π_D` is the coordinate
@@ -304,15 +318,21 @@ edges in `D`. Let `φ_β = φ_D(A)` and define
 Here `t = p/q`, `p ≥ 0` and `q > 0`. The optima in Section 2 are unscaled.
 An infeasible branch has value `−∞`.
 
+Call `S` *admissible* for `β` if `P_β ⊆ S`, `S ∩ N_β = ∅` and, when
+`φ_β = 0`, also `c(G − S) ≥ 2`. These are the sets over which the inner
+optimum `Opt` or `Opt≥2` in `val(β)` is taken. So `val(β)/q` is the maximum
+of `t(c(G − S) + φ_β) − |S|` over all `S` admissible for `β`.
+
 **Lemma D3.** `max_β val(β) = q·M_{G−F}(t)`. For every branch of finite
-value, a set `S` maximizing its inner objective is a cut of `G − F` with
+value, an admissible set `S` maximizing its inner objective is a cut of
+`G − F` with
 
     t·c(G − F − S) − |S| ≥ val(β)/q.
 
 For a maximizing branch of finite value this is equality, since the
 left side is at most `M_{G−F}(t)`.
 
-*Proof.* *Lower bound.* Let `S` be feasible for `β`. Then:
+*Proof.* *Lower bound.* Let `S` be admissible for `β`. Then:
 
 - `σ ⊆ S` and `V(D) ∩ S = ∅` give `D(S) = D`;
 - `W_e ⊆ S` for `e ∈ A` gives `A ⊆ A_D(S)`.
@@ -321,8 +341,9 @@ By (★) and monotonicity, `c(G − F − S) ≥ c(G − S) + φ_β`.
 
 - If `φ_β ≥ 1`, then `D ≠ ∅`, so `S ≠ V` and `c(G − S) ≥ 1`. Hence
   `c(G − F − S) ≥ 2`, and `S` is a cut of `G − F`.
-- If `φ_β = 0`, then `S` is a cut of `G`, hence of `G − F`, because
-  deleting edges does not decrease `c`.
+- If `φ_β = 0`, then `c(G − S) ≥ 2` because `S` is admissible. So `S` is a
+  cut of `G`, hence of `G − F`, because deleting edges does not decrease
+  `c`.
 
 Since `t ≥ 0`, in both cases
 `t·c(G − F − S) − |S| ≥ t(c(G − S) + φ_β) − |S|`.
@@ -620,7 +641,7 @@ The chordal graph counts per `n` (`1, 1, 2, 4, 10, 27, 94, 393, 2119, 14524` for
 | closure | min-cut closure vs enumeration | 300 random instances, 0 failures |
 | `3^{\|F\|}` variant | branches without `σ` vs brute force, ≤ 5 vertices, 1 ≤ \|F\| ≤ 2 | 527 instances, 0 mismatches |
 | mutants | each of five steps disabled in turn | every mutant detected |
-| Lemma E1 | boundary `r = 1` (`G(K_2) = K_2`, `τ = ∞`); `τ(G(B)) = 1` for `r = 2` (`C_{2N}`, `N = 2..6`) and three `r = 3` graphs | 9 graphs, pass |
+| Lemma E1 | boundary `r = 1` (`G(K_2) = K_2`, `τ = ∞`); `τ(G(B)) = 1` for `r = 2` (the five cycles `C_{2N}`, `N = 2..6`) and four `r = 3` graphs (one with `N = 3`, one with `N = 4`, two with `N = 5`) | `K_2` and 9 graphs with `r ≥ 2`, pass |
 | Lemma E2 | `\|S\| ≥ c(H − S)` for every cut, split by case `R = ∅`, `R ≠ ∅, {x, x'}`, `R = {x, x'}`; `r ≥ 4`, `N ≤ 5` | 3 graphs, all three cases met, pass |
 | (3) | `τ(G(B)) = 1 = τ(G(B) − e)`, embedded `r = 4..6` graphs `B` | 49 graphs, 1,161 clique edges, pass |
 | `B0` | 74 vertices, 6-regular, bipartite 37 + 37, connected; `c(B0 − {u, w}) = 6` | pass |
@@ -640,14 +661,17 @@ The chordal graph counts per `n` (`1, 1, 2, 4, 10, 27, 94, 393, 2119, 14524` for
 | `b0` | `sc(G(B0))` and `sc(G(B0) − e)` for 5 sampled clique edges | see below |
 
 Mutation tests. Each step is disabled in turn, and the mismatches against
-brute force are counted over the 3,673 instances.
+brute force are counted over the 3,673 instances. For the bonuses, the
+disabled step is the comparison of `t + Q_j` with `H_j(S_j)`: the altered
+program sets `b_j = t` whenever `Q_j` is finite and keeps `b_j = 0` when
+`Q_j = −∞`.
 
 | disabled step | mismatches |
 |---|---|
 | D-branching (only `D = F`) | 899 |
 | forced deletions `W_e ⊆ S` | 2,865 |
 | the `φ ≥ 1` rule (always `Opt≥2`) | 1,618 |
-| bonuses (`b_j = t` always) | 23 |
+| bonuses (`b_j = t` if `Q_j` is finite, `b_j = 0` if `Q_j = −∞`) | 23 |
 | triangle rows (`φ = \|A\|`) | 978 |
 | endpoint choice `σ` | 0: it is redundant (Remark in Section 3) |
 
