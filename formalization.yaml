@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Toughness of chordal graphs after edge deletions: an FPT algorithm and coNP-hardness of preservation"
+  name: "Chordal toughness under edge deletions"
   description: "A cut S of H leaves c(H−S) ≥ 2 components. Over these cuts, toughness is the minimum of |S|/c(H−S) and scattering number the maximum of c(H−S) − |S|. Without cuts the values are +∞ and −∞, respectively. For chordal G on n vertices and F⊆E(G), one Turing machine computes both values for G−F and an optimal toughness cut (if one exists) within C 2^(3|F|)(n+1)^k steps. For G itself, these outputs and all individually toughness-preserving edges take polynomial time. Deciding whether deleting F preserves toughness is in coNP. It is coNP-complete even for split graphs with clique K, independent complement V(G)∖K, F exactly the edges inside K, and toughness one both initially and after deleting any single e∈F. This class is polynomial-time recognizable. Unless P=coNP, no polynomial factor in |F| can replace the exponential. Hardness and this lower bound assume Katona and Varga’s coNP-completeness theorem for 1-toughness on 6-regular bipartite graphs. Lean proves 10 of 10 compared theorems, six under this premise. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/chordal-toughness-under-edge-deletions"
   authors:
     - "Tyler B. Hughes"
@@ -15,7 +15,7 @@ classification:
   msc2020: ["05C40", "05C85", "68Q17", "68Q25"]
 
 sources:
-  - title: "Toughness of chordal graphs after edge deletions: an FPT algorithm and coNP-hardness of preservation"
+  - title: "Chordal toughness under edge deletions"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.25604364"

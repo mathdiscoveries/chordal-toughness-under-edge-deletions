@@ -1,4 +1,4 @@
-# Toughness of chordal graphs after edge deletions: an FPT algorithm and coNP-hardness of preservation (Lean 4)
+# Chordal toughness under edge deletions (Lean 4)
 
 > **Disclosure:** Generated and checked by AI systems. No human mathematician has yet refereed the proof.
 
