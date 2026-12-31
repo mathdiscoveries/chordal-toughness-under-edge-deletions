@@ -1,0 +1,23 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "regular",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "order": {
+      "auxiliary": false,
+      "key": "order",
+      "note": "",
+      "ratio": null,
+      "raw": "74",
+      "tex": "74",
+      "word": "seventy-four"
+    }
+  }
+}
